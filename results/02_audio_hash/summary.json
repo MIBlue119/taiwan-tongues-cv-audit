@@ -1,0 +1,25 @@
+{
+  "tt_clips": 120012,
+  "cv_reference_clips": 288407,
+  "cv_sources": [
+    "data/cv25_zhtw/data:zh-TW:cv25",
+    "data/cv21_zhcn_keeve101/data:zh-CN:cv21_keeve101",
+    "data/cv17_zhcn_masuidrive:zh-CN:cv17_masuidrive"
+  ],
+  "status_counts": {
+    "identical_bytes": 112801,
+    "no_cv_reference_available": 7211,
+    "pcm_equal_after_bytes_differ": 0
+  },
+  "per_locale": {
+    "zh-TW": {
+      "identical_bytes": 84515
+    },
+    "zh-CN": {
+      "identical_bytes": 28286,
+      "no_cv_reference_available": 7211
+    }
+  },
+  "identical_bytes_pct_of_all": 93.991,
+  "identical_bytes_pct_of_clips_with_reference": 100.0
+}

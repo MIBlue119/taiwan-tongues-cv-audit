@@ -1,0 +1,21 @@
+split,basename,cv_source,tt_sentence,cv_sentence,cv_s2twp,cv_s2t,s2twp_norm_equal,s2t_norm_equal,sentence_class,sim_t2s
+train,common_voice_zh-CN_18593936.mp3,keeve101_cv21,懷曼是位於美國阿肯色州華盛頓縣的一個非建制地區。,怀曼是位于美国阿肯色州华盛顿县的一个非建制地区。,懷曼是位於美國阿肯色州華盛頓縣的一個非建制地區。,懷曼是位於美國阿肯色州華盛頓縣的一個非建制地區。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_25450774.mp3,masuidrive_cv17,中華民國時期的檔案佔館藏檔案總量的將近一半。,中华民国时期的档案占馆藏档案总量的将近一半。,中華民國時期的檔案佔館藏檔案總量的將近一半。,中華民國時期的檔案佔館藏檔案總量的將近一半。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_32487875.mp3,masuidrive_cv17,即休克早期。,即休克早期。,即休克早期。,即休克早期。,True,True,exact,1.0
+train,common_voice_zh-CN_32516574.mp3,masuidrive_cv17,舊時加冷河住著一些原住民。,旧时加冷河住着一些原住民。,舊時加冷河住著一些原住民。,舊時加冷河住着一些原住民。,True,False,"same length, character substitutions (e.g. variant characters)",0.9167
+train,common_voice_zh-CN_32599212.mp3,masuidrive_cv17,而現時主要代言人為陳慧琳和林峰。,而现时主要代言人为陈慧琳和林峰。,而現時主要代言人為陳慧琳和林峰。,而現時主要代言人爲陳慧琳和林峯。,True,False,traditional/simplified variant,1.0
+train,common_voice_zh-CN_32667289.mp3,masuidrive_cv17,他們生有一個名叫溫蒂的兒子。,他们生有一个名叫温蒂的儿子。,他們生有一個名叫溫蒂的兒子。,他們生有一個名叫溫蒂的兒子。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_32729202.mp3,keeve101_cv21,此作發生在一所廢棄的學校。,此作发生在一所废弃的学校。,此作發生在一所廢棄的學校。,此作發生在一所廢棄的學校。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_32887066.mp3,masuidrive_cv17,長半衰期的一次衰變事件來自同核異能態。,长半衰期的一次衰变事件来自同核异能态。,長半衰期的一次衰變事件來自同核異能態。,長半衰期的一次衰變事件來自同核異能態。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_32956154.mp3,masuidrive_cv17,外環飾以八隻貝殼和八片香蕉葉。,外环饰以八只贝壳和八片香蕉叶。,外環飾以八隻貝殼和八片香蕉葉。,外環飾以八隻貝殼和八片香蕉葉。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33033892.mp3,masuidrive_cv17,乙等特考現在的名稱是特種考試三等。,乙等特考现在的名称是特种考试三等。,乙等特考現在的名稱是特種考試三等。,乙等特考現在的名稱是特種考試三等。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33107215.mp3,masuidrive_cv17,葉基包住莖部周長的二分之一至三分之一。,叶基包住茎部周长的二分之一至三分之一。,葉基包住莖部周長的二分之一至三分之一。,葉基包住莖部周長的二分之一至三分之一。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33127068.mp3,keeve101_cv21,美國的全國感恩節火雞特赦儀式是另一個經常援引的例子。,美国的全国感恩节火鸡特赦仪式是另一个经常援引的例子。,美國的全國感恩節火雞特赦儀式是另一個經常援引的例子。,美國的全國感恩節火雞特赦儀式是另一個經常援引的例子。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33211415.mp3,keeve101_cv21,社會輿論對人大釋法意見不一。,社会舆论对人大释法意见不一。,社會輿論對人大釋法意見不一。,社會輿論對人大釋法意見不一。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33286813.mp3,masuidrive_cv17,早年為貢生。,早年为贡生。,早年為貢生。,早年爲貢生。,True,False,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33378890.mp3,masuidrive_cv17,埃唐普地處南北向的國道以及東西向的省道的交叉處。,埃唐普地处南北向的国道以及东西向的省道的交叉处。,埃唐普地處南北向的國道以及東西向的省道的交叉處。,埃唐普地處南北向的國道以及東西向的省道的交叉處。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33480525.mp3,masuidrive_cv17,南州密縣人。,南州密县人。,南州密縣人。,南州密縣人。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33501899.mp3,masuidrive_cv17,白瑪達曲仁波切被認定為大譯師毗如扎那的化身轉世。,白玛达曲仁波切被认定为大译师毗如扎那的化身转世。,白瑪達曲仁波切被認定為大譯師毗如扎那的化身轉世。,白瑪達曲仁波切被認定爲大譯師毗如扎那的化身轉世。,True,False,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33576826.mp3,keeve101_cv21,黨會議採取強烈幫助青少年和家庭的立場。,党会议采取强烈帮助青少年和家庭的立场。,黨會議採取強烈幫助青少年和家庭的立場。,黨會議採取強烈幫助青少年和家庭的立場。,True,True,traditional/simplified variant,1.0
+train,common_voice_zh-CN_33643836.mp3,masuidrive_cv17,通用語為閩台片閩南語及籍貫漢語。,通用语为闽台片闽南语及籍贯汉语。,通用語為閩臺片閩南語及籍貫漢語。,通用語爲閩臺片閩南語及籍貫漢語。,False,False,traditional/simplified variant,1.0
+train,common_voice_zh-CN_37959534.mp3,keeve101_cv21,塞琉古擴張版圖至整個安那托利亞。,塞琉古扩张版图至整个安那托利亚。,塞琉古擴張版圖至整個安那託利亞。,塞琉古擴張版圖至整個安那託利亞。,False,False,traditional/simplified variant,1.0

@@ -1,0 +1,829 @@
+{
+  "args": {
+    "tt": "data/tt",
+    "cv_zhtw": "data/cv25_zhtw/source",
+    "cv_zhcn_keeve": "data/cv21_zhcn_keeve101",
+    "cv_zhcn_masuidrive": "data/cv17_zhcn_masuidrive",
+    "download_log": "data/download_zhcn.log",
+    "out": "results/01_metadata",
+    "skip_zhcn": false
+  },
+  "tt_inventory": {
+    "rows_total": 120012,
+    "per_split": {
+      "test": {
+        "rows": 1317,
+        "locale_values": {
+          "<empty>": 26,
+          "zh-CN": 30,
+          "zh-TW": 1261
+        },
+        "filename_prefix": {
+          "zh-CN": 30,
+          "zh-TW": 1287
+        },
+        "unique_client_ids": 410,
+        "unique_sentences": 1252,
+        "duplicate_filename_rows": 0,
+        "windows_backslash_paths": 1317
+      },
+      "train": {
+        "rows": 118695,
+        "locale_values": {
+          "<empty>": 1948,
+          "zh-CN": 35465,
+          "zh-TW": 81282
+        },
+        "filename_prefix": {
+          "zh-CN": 35467,
+          "zh-TW": 83228
+        },
+        "unique_client_ids": 2766,
+        "unique_sentences": 31200,
+        "duplicate_filename_rows": 0,
+        "windows_backslash_paths": 118695
+      }
+    },
+    "unique_client_ids": 2768,
+    "unique_sentences": 31256,
+    "duplicate_filename_rows_total": 10,
+    "duplicate_filenames_distinct": 5,
+    "filenames_in_both_train_and_test": 5,
+    "filenames_in_both_train_and_test_list": [
+      "common_voice_zh-CN_27364396.mp3",
+      "common_voice_zh-CN_27564247.mp3",
+      "common_voice_zh-CN_33213463.mp3",
+      "common_voice_zh-CN_33395293.mp3",
+      "common_voice_zh-CN_33584349.mp3"
+    ],
+    "windows_backslash_paths_total": 120012,
+    "clip_id_range": {
+      "zh-CN": {
+        "min": 18593936,
+        "max": 38993576
+      },
+      "zh-TW": {
+        "min": 17367893,
+        "max": 43219552
+      }
+    },
+    "locale_vs_filename_prefix": {
+      "<empty>": {
+        "zh-CN": 2,
+        "zh-TW": 1972
+      },
+      "zh-CN": {
+        "zh-CN": 35495,
+        "zh-TW": 0
+      },
+      "zh-TW": {
+        "zh-CN": 0,
+        "zh-TW": 82543
+      }
+    },
+    "empty_locale_rows": {
+      "rows": 1974,
+      "by_split": {
+        "test": 26,
+        "train": 1948
+      },
+      "by_prefix": {
+        "zh-CN": 2,
+        "zh-TW": 1972
+      },
+      "distinct_client_ids": 17
+    }
+  },
+  "tar_vs_tsv": {
+    "tar_samples": 120012,
+    "samples_missing_json": 0,
+    "samples_missing_txt": 0,
+    "tar_samples_per_split": {
+      "test": 1317,
+      "train": 118695
+    },
+    "duplicate_basenames_in_tar": 10,
+    "joined_to_tsv_same_split": 120012,
+    "not_joined": 0,
+    "joined_to_tsv_any_split": 120012,
+    "tsv_rows_without_tar_sample": 0,
+    "field_mismatches": {
+      "client_id": 0,
+      "sentence_id": 0,
+      "sentence": 0,
+      "age": 0,
+      "gender": 0,
+      "locale_case_insensitive": 0,
+      "locale_case_sensitive": 118038,
+      "txt_vs_tsv_sentence": 0,
+      "txt_vs_json_sentence": 0,
+      "path_after_slash_normalization": 0
+    },
+    "json_locale_values": {
+      "<empty>": 1974,
+      "zh-cn": 35495,
+      "zh-tw": 82543
+    }
+  },
+  "zhtw": {
+    "tt_zhtw_rows": 84515,
+    "cv_bucket_rows": {
+      "validated": 85324,
+      "other": 50386,
+      "invalidated": 4920
+    },
+    "cv_paths_in_multiple_buckets": 0,
+    "found": 84515,
+    "found_pct": 100.0,
+    "found_by_tt_split": {
+      "train": {
+        "rows": 83228,
+        "found": 83228
+      },
+      "test": {
+        "rows": 1287,
+        "found": 1287
+      }
+    },
+    "bucket_distribution": {
+      "invalidated": 5,
+      "validated": 84510
+    },
+    "found_in_clip_durations": 84515,
+    "field_equality": {
+      "client_id": {
+        "equal": 84481,
+        "mismatch": 34,
+        "equal_pct": 99.9598
+      },
+      "sentence_id": {
+        "equal": 84515,
+        "mismatch": 0,
+        "equal_pct": 100.0
+      },
+      "sentence": {
+        "equal": 84362,
+        "mismatch": 153,
+        "equal_pct": 99.819
+      },
+      "age": {
+        "equal": 84513,
+        "mismatch": 2,
+        "equal_pct": 99.9976
+      },
+      "gender": {
+        "equal": 84513,
+        "mismatch": 2,
+        "equal_pct": 99.9976
+      }
+    },
+    "sentence_classes": {
+      "'?' in TT in place of CV character(s)": 153,
+      "exact": 84362
+    },
+    "qmark_substituted_cv_chars": {
+      "内 (U+5185)": 65,
+      "麽 (U+9EBD)": 34,
+      "値 (U+5024)": 17,
+      "爲 (U+7232)": 8,
+      "没 (U+6CA1)": 6,
+      "肽 (U+80BD)": 3,
+      "酶 (U+9176)": 3,
+      "靭 (U+976D)": 3,
+      "丶 (U+4E36)": 3,
+      "〇 (U+3007)": 3,
+      "⽣ (U+2F63)": 2,
+      "衆 (U+8846)": 2,
+      "堃 (U+5803)": 2,
+      "⋯ (U+22EF)": 2,
+      "⼤ (U+2F24)": 2,
+      "û (U+00FB)": 1,
+      "ì (U+00EC)": 1,
+      "綫 (U+7DAB)": 1
+    },
+    "client_id_mismatch_pairs": [
+      {
+        "tt_client_id": "08d988a8e2699f88d5f9245430cdf809ac48fbfc68fbd494ca2850cc6c25e937acae094496fe20d380f1272d9a55f173c22e293183066625ac50cddcc1deb560",
+        "cv_client_id": "8737f53a20b8df22a12599cebc3f2309dafdfbc575daf091a12a5083047f957cd5a4ab6609c39c6b5d23808d1455ec89c0949dfd3ea7dcfee9888ea7cb68a995",
+        "rows": 34,
+        "tt_id_present_elsewhere_in_cv25": false
+      }
+    ],
+    "age_gender_mismatch_rows": [
+      {
+        "basename": "common_voice_zh-TW_42035854.mp3",
+        "age": "",
+        "age_cv": "fifties",
+        "gender": "",
+        "gender_cv": "female_feminine"
+      },
+      {
+        "basename": "common_voice_zh-TW_42035851.mp3",
+        "age": "",
+        "age_cv": "fifties",
+        "gender": "",
+        "gender_cv": "female_feminine"
+      }
+    ],
+    "rows_with_any_field_mismatch": 189,
+    "mismatch_field_combinations": {
+      "age;gender": 2,
+      "client_id": 34,
+      "sentence": 153
+    },
+    "cv_official_split_overlap": {
+      "tt_train": {
+        "in_cv_train": 7117,
+        "in_cv_dev": 4951,
+        "in_cv_test": 4945
+      },
+      "tt_test": {
+        "in_cv_train": 119,
+        "in_cv_dev": 89,
+        "in_cv_test": 66
+      }
+    },
+    "cv_official_split_sizes": {
+      "train": 7394,
+      "dev": 5119,
+      "test": 5119
+    },
+    "mismatch_examples": [
+      {
+        "basename": "common_voice_zh-TW_17375778.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      },
+      {
+        "basename": "common_voice_zh-TW_17380269.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "他怎?空手回來了？",
+        "sentence_cv": "他怎麽空手回來了？"
+      },
+      {
+        "basename": "common_voice_zh-TW_17380888.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      },
+      {
+        "basename": "common_voice_zh-TW_17381680.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "他怎?空手回來了？",
+        "sentence_cv": "他怎麽空手回來了？"
+      },
+      {
+        "basename": "common_voice_zh-TW_17381924.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      },
+      {
+        "basename": "common_voice_zh-TW_17382521.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "他怎?空手回來了？",
+        "sentence_cv": "他怎麽空手回來了？"
+      },
+      {
+        "basename": "common_voice_zh-TW_17383192.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      },
+      {
+        "basename": "common_voice_zh-TW_17387100.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      },
+      {
+        "basename": "common_voice_zh-TW_17393628.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      },
+      {
+        "basename": "common_voice_zh-TW_17395264.mp3",
+        "mismatched_fields": "sentence",
+        "sentence": "所以我最後什?都沒有",
+        "sentence_cv": "所以我最後什麽都沒有"
+      }
+    ]
+  },
+  "sources": {
+    "download_log": {
+      "log_found": true,
+      "keeve_done": true,
+      "masuidrive_done": true
+    },
+    "keeve101_cv21": {
+      "dir": "data/cv21_zhcn_keeve101",
+      "parquet_files": 5,
+      "unreadable_files": [],
+      "rows": 50706,
+      "rows_per_split": {
+        "dev": 10631,
+        "test": 10631,
+        "train": 29444
+      },
+      "duplicate_basenames": 0
+    },
+    "masuidrive_cv17": {
+      "dir": "data/cv17_zhcn_masuidrive",
+      "parquet_files": 126,
+      "unreadable_files": [],
+      "rows": 125098,
+      "expected_rows_per_readme": 125098,
+      "duplicate_basenames": 0
+    }
+  },
+  "zhcn": {
+    "tt_zhcn_rows": 35497,
+    "coverage": {
+      "in_keeve101_cv21": 4248,
+      "in_keeve101_pct": 11.9672,
+      "in_masuidrive_cv17": 27665,
+      "in_masuidrive_pct": 77.9362,
+      "in_both": 3627,
+      "in_union": 28286,
+      "in_union_pct": 79.6856,
+      "in_neither": 7211,
+      "keeve101_by_cv_split": {
+        "dev": 684,
+        "test": 111,
+        "train": 3453
+      }
+    },
+    "matched_rows": 28286,
+    "matched_by_source": {
+      "keeve101_cv21": 4248,
+      "masuidrive_cv17": 24038
+    },
+    "client_id_equal": 28286,
+    "client_id_equal_pct": 100.0,
+    "age_equal_pct": 99.9965,
+    "gender_equal_pct": 99.9965,
+    "masuidrive_sentence_id_equal": {
+      "matched": 27665,
+      "equal": 27665
+    },
+    "masuidrive_client_id_equal": 27665,
+    "keeve101_client_id_equal": {
+      "matched": 4248,
+      "equal": 4248
+    },
+    "sentence_equality": {
+      "raw_exact": {
+        "equal": 1349,
+        "pct": 4.7691
+      },
+      "normalized_no_conversion": {
+        "equal": 1350,
+        "pct": 4.7727
+      },
+      "cv_s2twp_exact": {
+        "equal": 25252,
+        "pct": 89.2738
+      },
+      "cv_s2twp_normalized": {
+        "equal": 25284,
+        "pct": 89.387
+      },
+      "cv_s2t_exact": {
+        "equal": 21518,
+        "pct": 76.073
+      },
+      "cv_s2t_normalized": {
+        "equal": 21542,
+        "pct": 76.1578
+      },
+      "tt_t2s_vs_cv_normalized": {
+        "equal": 27790,
+        "pct": 98.2465
+      },
+      "any_conversion_normalized": {
+        "equal": 28125,
+        "pct": 99.4308
+      }
+    },
+    "sentence_classes": {
+      "TT is a truncated prefix of CV": 2,
+      "exact": 1349,
+      "punctuation/whitespace/width only": 1,
+      "same length, character substitutions (e.g. variant characters)": 414,
+      "traditional/simplified variant": 26520
+    },
+    "non_matching_after_any_conversion_similarity": {
+      "count": 161.0,
+      "mean": 0.9186,
+      "std": 0.0699,
+      "min": 0.4211,
+      "25%": 0.9167,
+      "50%": 0.9412,
+      "75%": 0.9524,
+      "max": 0.9737
+    },
+    "rows_not_equal_under_s2twp_or_s2t": 2001,
+    "examples": [
+      {
+        "basename": "common_voice_zh-CN_18593936.mp3",
+        "sentence": "懷曼是位於美國阿肯色州華盛頓縣的一個非建制地區。",
+        "sentence_cv": "怀曼是位于美国阿肯色州华盛顿县的一个非建制地区。",
+        "cv_s2twp": "懷曼是位於美國阿肯色州華盛頓縣的一個非建制地區。",
+        "cv_s2t": "懷曼是位於美國阿肯色州華盛頓縣的一個非建制地區。"
+      },
+      {
+        "basename": "common_voice_zh-CN_25450774.mp3",
+        "sentence": "中華民國時期的檔案佔館藏檔案總量的將近一半。",
+        "sentence_cv": "中华民国时期的档案占馆藏档案总量的将近一半。",
+        "cv_s2twp": "中華民國時期的檔案佔館藏檔案總量的將近一半。",
+        "cv_s2t": "中華民國時期的檔案佔館藏檔案總量的將近一半。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32487875.mp3",
+        "sentence": "即休克早期。",
+        "sentence_cv": "即休克早期。",
+        "cv_s2twp": "即休克早期。",
+        "cv_s2t": "即休克早期。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32516574.mp3",
+        "sentence": "舊時加冷河住著一些原住民。",
+        "sentence_cv": "旧时加冷河住着一些原住民。",
+        "cv_s2twp": "舊時加冷河住著一些原住民。",
+        "cv_s2t": "舊時加冷河住着一些原住民。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32599212.mp3",
+        "sentence": "而現時主要代言人為陳慧琳和林峰。",
+        "sentence_cv": "而现时主要代言人为陈慧琳和林峰。",
+        "cv_s2twp": "而現時主要代言人為陳慧琳和林峰。",
+        "cv_s2t": "而現時主要代言人爲陳慧琳和林峯。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32667289.mp3",
+        "sentence": "他們生有一個名叫溫蒂的兒子。",
+        "sentence_cv": "他们生有一个名叫温蒂的儿子。",
+        "cv_s2twp": "他們生有一個名叫溫蒂的兒子。",
+        "cv_s2t": "他們生有一個名叫溫蒂的兒子。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32729202.mp3",
+        "sentence": "此作發生在一所廢棄的學校。",
+        "sentence_cv": "此作发生在一所废弃的学校。",
+        "cv_s2twp": "此作發生在一所廢棄的學校。",
+        "cv_s2t": "此作發生在一所廢棄的學校。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32887066.mp3",
+        "sentence": "長半衰期的一次衰變事件來自同核異能態。",
+        "sentence_cv": "长半衰期的一次衰变事件来自同核异能态。",
+        "cv_s2twp": "長半衰期的一次衰變事件來自同核異能態。",
+        "cv_s2t": "長半衰期的一次衰變事件來自同核異能態。"
+      },
+      {
+        "basename": "common_voice_zh-CN_32956154.mp3",
+        "sentence": "外環飾以八隻貝殼和八片香蕉葉。",
+        "sentence_cv": "外环饰以八只贝壳和八片香蕉叶。",
+        "cv_s2twp": "外環飾以八隻貝殼和八片香蕉葉。",
+        "cv_s2t": "外環飾以八隻貝殼和八片香蕉葉。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33033892.mp3",
+        "sentence": "乙等特考現在的名稱是特種考試三等。",
+        "sentence_cv": "乙等特考现在的名称是特种考试三等。",
+        "cv_s2twp": "乙等特考現在的名稱是特種考試三等。",
+        "cv_s2t": "乙等特考現在的名稱是特種考試三等。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33107215.mp3",
+        "sentence": "葉基包住莖部周長的二分之一至三分之一。",
+        "sentence_cv": "叶基包住茎部周长的二分之一至三分之一。",
+        "cv_s2twp": "葉基包住莖部周長的二分之一至三分之一。",
+        "cv_s2t": "葉基包住莖部周長的二分之一至三分之一。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33127068.mp3",
+        "sentence": "美國的全國感恩節火雞特赦儀式是另一個經常援引的例子。",
+        "sentence_cv": "美国的全国感恩节火鸡特赦仪式是另一个经常援引的例子。",
+        "cv_s2twp": "美國的全國感恩節火雞特赦儀式是另一個經常援引的例子。",
+        "cv_s2t": "美國的全國感恩節火雞特赦儀式是另一個經常援引的例子。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33211415.mp3",
+        "sentence": "社會輿論對人大釋法意見不一。",
+        "sentence_cv": "社会舆论对人大释法意见不一。",
+        "cv_s2twp": "社會輿論對人大釋法意見不一。",
+        "cv_s2t": "社會輿論對人大釋法意見不一。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33286813.mp3",
+        "sentence": "早年為貢生。",
+        "sentence_cv": "早年为贡生。",
+        "cv_s2twp": "早年為貢生。",
+        "cv_s2t": "早年爲貢生。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33378890.mp3",
+        "sentence": "埃唐普地處南北向的國道以及東西向的省道的交叉處。",
+        "sentence_cv": "埃唐普地处南北向的国道以及东西向的省道的交叉处。",
+        "cv_s2twp": "埃唐普地處南北向的國道以及東西向的省道的交叉處。",
+        "cv_s2t": "埃唐普地處南北向的國道以及東西向的省道的交叉處。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33480525.mp3",
+        "sentence": "南州密縣人。",
+        "sentence_cv": "南州密县人。",
+        "cv_s2twp": "南州密縣人。",
+        "cv_s2t": "南州密縣人。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33501899.mp3",
+        "sentence": "白瑪達曲仁波切被認定為大譯師毗如扎那的化身轉世。",
+        "sentence_cv": "白玛达曲仁波切被认定为大译师毗如扎那的化身转世。",
+        "cv_s2twp": "白瑪達曲仁波切被認定為大譯師毗如扎那的化身轉世。",
+        "cv_s2t": "白瑪達曲仁波切被認定爲大譯師毗如扎那的化身轉世。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33576826.mp3",
+        "sentence": "黨會議採取強烈幫助青少年和家庭的立場。",
+        "sentence_cv": "党会议采取强烈帮助青少年和家庭的立场。",
+        "cv_s2twp": "黨會議採取強烈幫助青少年和家庭的立場。",
+        "cv_s2t": "黨會議採取強烈幫助青少年和家庭的立場。"
+      },
+      {
+        "basename": "common_voice_zh-CN_33643836.mp3",
+        "sentence": "通用語為閩台片閩南語及籍貫漢語。",
+        "sentence_cv": "通用语为闽台片闽南语及籍贯汉语。",
+        "cv_s2twp": "通用語為閩臺片閩南語及籍貫漢語。",
+        "cv_s2t": "通用語爲閩臺片閩南語及籍貫漢語。"
+      },
+      {
+        "basename": "common_voice_zh-CN_37959534.mp3",
+        "sentence": "塞琉古擴張版圖至整個安那托利亞。",
+        "sentence_cv": "塞琉古扩张版图至整个安那托利亚。",
+        "cv_s2twp": "塞琉古擴張版圖至整個安那託利亞。",
+        "cv_s2t": "塞琉古擴張版圖至整個安那託利亞。"
+      }
+    ]
+  },
+  "sentence_pool": {
+    "tt_zhtw_distinct_sentences": 17501,
+    "cv_validated_pool_distinct": 20783,
+    "cv_all_pool_distinct": 21760,
+    "tt_in_cv_validated_pool": 17471,
+    "tt_in_cv_validated_pool_pct": 99.8286,
+    "tt_in_cv_all_pool": 17471,
+    "tt_in_cv_all_pool_pct": 99.8286,
+    "tt_in_cv_validated_pool_normalized_pct": 99.8284,
+    "reverse_cv_validated_pool_in_tt": 17471,
+    "reverse_cv_validated_pool_in_tt_pct": 84.0639,
+    "tt_not_in_cv_all_pool_examples": [
+      "?了使這項提案可行",
+      "?有太多的時間等待",
+      "不要演變成?部的分裂",
+      "他怎?空手回來了？",
+      "分類亦?得思索",
+      "台中捷運綠?",
+      "嘆??",
+      "在時效?未提出",
+      "如三天?還有時間",
+      "復興南路二段二八?號前",
+      "憲兵二?四指揮部",
+      "所以我最後什?都沒有",
+      "所以我最後什?都沒有摘到",
+      "整個討論的成果?議題",
+      "於一定時間之?完成",
+      "有兩個方向?得大家思考",
+      "本最?誠意",
+      "海洋經濟的活力和?性",
+      "消化液裏有胜?水解?",
+      "游錫?現在在當立法院長"
+    ],
+    "pool_definition": "validated = validated_sentences.tsv + validated.tsv; all = validated + other + invalidated + unvalidated_sentences.tsv"
+  },
+  "speakers": {
+    "tt_distinct_client_ids": 2768,
+    "tt_distinct_client_ids_by_prefix": {
+      "zh-CN": 1006,
+      "zh-TW": 1771
+    },
+    "in_cv25_zhtw": 1772,
+    "in_cv21_keeve101": 936,
+    "in_cv17_masuidrive": 683,
+    "in_any_cv_source": 2750,
+    "in_any_cv_source_pct": 99.3497,
+    "zh-CN_client_ids_in_any_cv_source": {
+      "distinct": 1006,
+      "in_cv": 989
+    },
+    "zh-TW_client_ids_in_any_cv_source": {
+      "distinct": 1771,
+      "in_cv": 1770
+    },
+    "top20": [
+      {
+        "client_id": "5d304e7482d563cf...",
+        "tt_clips": 2851,
+        "tt_zhTW": 2851,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 3000,
+        "cv25_zhtw_validated": 2856,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "c1a8a2007fb6494a...",
+        "tt_clips": 2285,
+        "tt_zhTW": 2285,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 3045,
+        "cv25_zhtw_validated": 2312,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "7f33d44897348d0b...",
+        "tt_clips": 1975,
+        "tt_zhTW": 1975,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 2686,
+        "cv25_zhtw_validated": 1996,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "c69453a9ae8cdd8c...",
+        "tt_clips": 1675,
+        "tt_zhTW": 1675,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 2124,
+        "cv25_zhtw_validated": 1682,
+        "cv21_keeve101": 141,
+        "cv17_masuidrive": 141
+      },
+      {
+        "client_id": "198e55e6aec3e1b3...",
+        "tt_clips": 1649,
+        "tt_zhTW": 1649,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 3014,
+        "cv25_zhtw_validated": 1697,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "9c92f61278da224a...",
+        "tt_clips": 1488,
+        "tt_zhTW": 1488,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1514,
+        "cv25_zhtw_validated": 1488,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "5d3d87265647c815...",
+        "tt_clips": 1320,
+        "tt_zhTW": 1320,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 2028,
+        "cv25_zhtw_validated": 1340,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "9e0b9915a201e340...",
+        "tt_clips": 1290,
+        "tt_zhTW": 1290,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1346,
+        "cv25_zhtw_validated": 1290,
+        "cv21_keeve101": 3,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "b3a4891f7a2f936b...",
+        "tt_clips": 1271,
+        "tt_zhTW": 1271,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1287,
+        "cv25_zhtw_validated": 1271,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "2181e408e4524877...",
+        "tt_clips": 1263,
+        "tt_zhTW": 1263,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1269,
+        "cv25_zhtw_validated": 1263,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "71d864954aa24644...",
+        "tt_clips": 1163,
+        "tt_zhTW": 1163,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1241,
+        "cv25_zhtw_validated": 1163,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "e541d2dbad0abb2d...",
+        "tt_clips": 1091,
+        "tt_zhTW": 1091,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1121,
+        "cv25_zhtw_validated": 1091,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "95c9008d09e84695...",
+        "tt_clips": 1035,
+        "tt_zhTW": 1035,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 1287,
+        "cv25_zhtw_validated": 1038,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "99b5aa2e794d9a98...",
+        "tt_clips": 1019,
+        "tt_zhTW": 1019,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 2036,
+        "cv25_zhtw_validated": 1039,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "af4bf46bcfc2257f...",
+        "tt_clips": 975,
+        "tt_zhTW": 975,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 2617,
+        "cv25_zhtw_validated": 1055,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "f9012f1b6b1cc913...",
+        "tt_clips": 944,
+        "tt_zhTW": 944,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 997,
+        "cv25_zhtw_validated": 945,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "9a53ba0f860d523e...",
+        "tt_clips": 886,
+        "tt_zhTW": 878,
+        "tt_zhCN": 8,
+        "cv25_zhtw_all": 1046,
+        "cv25_zhtw_validated": 882,
+        "cv21_keeve101": 450,
+        "cv17_masuidrive": 300
+      },
+      {
+        "client_id": "13f50014b819e7dd...",
+        "tt_clips": 865,
+        "tt_zhTW": 865,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 999,
+        "cv25_zhtw_validated": 869,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "e44faf9ccdb9d8c1...",
+        "tt_clips": 850,
+        "tt_zhTW": 850,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 854,
+        "cv25_zhtw_validated": 850,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      },
+      {
+        "client_id": "d9c897a02554dc3d...",
+        "tt_clips": 842,
+        "tt_zhTW": 842,
+        "tt_zhCN": 0,
+        "cv25_zhtw_all": 851,
+        "cv25_zhtw_validated": 842,
+        "cv21_keeve101": 0,
+        "cv17_masuidrive": 0
+      }
+    ]
+  },
+  "unmatched_rows": 7211
+}
