@@ -53,9 +53,11 @@ python scripts/07_speaker_figures.py      # Tier 3 說明用圖
 python scripts/build_site.py
 ```
 
+下載受檢資料集時，先用原始 repo `adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`。原始 repo 無法下載時，改用快照 `weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`。兩種來源都以 `results/00_snapshot_manifest.json` 核對 SHA-256。
+
 ## 資料來源
 
-- 受檢資料集：`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`（已於 2026-12-03 下架；未修改的公開快照：`weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`）
+- 受檢資料集：主要來源為原始 repo [`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`](https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw)（2026-12-03 起無法存取）。原始 repo 無法下載時，改用未修改的公開快照 [`weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`](https://huggingface.co/datasets/weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203)。兩種來源都以 `results/00_snapshot_manifest.json` 核對檔案 SHA-256。
 - 對照 zh-TW：`OpenFormosa/common_voice_25_zh-TW`（含 Mozilla 原始 TSV）
 - 對照 zh-CN：`keeve101/common-voice-21.0-2025-03-14-zh-CN-split`、`masuidrive/cv-corpus-17.0-zh-CN-client_id-grouped`
 

@@ -212,7 +212,7 @@ CC0 在法律上允許任何人重新發布與再授權，所以「複製 CC0 �
 
 本研究於 2026-12-03 13:11 至 13:15 UTC 從 Hugging Face 下載受檢資料集（repo commit `ff0e8047bdce71c881c6d26eec7b2bbab6381ac1`）。同日 15:22 UTC 再次查詢時，`adi-gov-tw` 組織的四個語料集 repo（zhtw、en、hokkien、hakka）都已無法公開存取：API 回應 401，網頁顯示「404 / Disabled」；兩個模型 repo 仍可存取。原始 HTTP 回應存於 `results/00_takedown_evidence/`。Internet Archive 在下架前（2026-12-03 09:45 UTC）留有資料集頁面的存檔：<http://web.archive.org/web/20261203094542/https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw>。
 
-為了讓本報告的數字可以被重新驗證，下載到的完整副本（29 個檔案，未做任何修改）連同每個檔案的 SHA-256 與 Hugging Face 當時回傳的 etag（`results/00_snapshot_manifest.json`）已另存為公開快照：<https://huggingface.co/datasets/weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203>。任何人都可以用這份快照重跑本報告的全部腳本。26 個 LFS 檔案的 SHA-256 與 Hugging Face 的 LFS etag 完全一致。
+為了讓本報告的數字可以被重新驗證，下載到的完整副本（29 個檔案，未做任何修改）連同每個檔案的 SHA-256 與 Hugging Face 當時回傳的 etag（`results/00_snapshot_manifest.json`）已另存為公開快照：<https://huggingface.co/datasets/weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203>。26 個 LFS 檔案的 SHA-256 與 Hugging Face 的 LFS etag 完全一致。重現時的來源順序：優先從原始 repo `adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw` 下載，以便對照官方釋出的版本；只有在原始 repo 無法下載時，才改用這份快照。兩種情況都應以 `results/00_snapshot_manifest.json` 核對每個檔案的 SHA-256。
 
 ## 8. 限制
 
@@ -233,5 +233,7 @@ python scripts/00_make_samples.py
 python scripts/03_fingerprint_audfprint.py
 python scripts/04_speaker_embedding.py
 ```
+
+下載受檢資料集時，優先使用原始 repo `adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`；原始 repo 無法下載時，改用快照 `weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`。兩種來源都以 `results/00_snapshot_manifest.json` 核對 SHA-256。
 
 全部數字都來自 `results/` 下各層的 `summary.json`。
