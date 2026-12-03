@@ -57,6 +57,9 @@ python scripts/05_listening_examples.py
 # MP3 標籤與取樣率統計（ffprobe）→ results/06_mp3_tags/
 python scripts/06_mp3_tag_survey.py
 
+# Tier 3 的說明用圖（從 results/04_speaker 的輸出重繪，不重算聲紋）
+python scripts/07_speaker_figures.py --in results/04_speaker --out results/04_speaker
+
 # 產生靜態報告網站
 python scripts/build_site.py
 # 部署到 Cloudflare Pages（需先 wrangler login）

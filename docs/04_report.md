@@ -174,15 +174,25 @@ Taiwan-Tongues 資料集的 MP3 也保留 Common Voice 伺服器端轉檔流程�
 | 不同人之間的平均 cosine | 0.243 | 0.143 |
 | 中位數 cosine 高於 EER 門檻的說話人數 | 98 / 100 | 95 / 100 |
 
-Taiwan-Tongues 片段對保留錄音的同人分數（0.712），與 Common Voice 自己的同人分數（0.716）幾乎相同，兩個分布完全重疊（見下圖）。唯一的例外是 ECAPA-TDNN 下有一位說話人排第 2；同一位在 ReDimNet2-B6 下仍排第 1，屬於短片段造成的正常誤差。
+Taiwan-Tongues 片段對保留錄音的同人分數（0.712），與 Common Voice 自己的同人分數（0.716）幾乎相同，兩個分布完全重疊（見圖 5-2）。唯一的例外是 ECAPA-TDNN 下有一位說話人排第 2；同一位在 ReDimNet2-B6 下仍排第 1，屬於短片段造成的正常誤差。
 
 另一個佐證：Common Voice 自身的說話人標籤雜訊也原封不動出現在 Taiwan-Tongues 資料集裡。兩組 Common Voice `client_id`（`27611abd` 與 `7837e1cb`、`48c59b79` 與 `a551182b`）在 Common Voice 的音訊中聽起來是同一個人（質心 cosine 0.90 至 0.91）；只用 Taiwan-Tongues 資料集的音訊計算，同樣這兩組也是同一個人。獨立錄製不會複製出對方的標籤錯誤。
 
 **解讀**：Taiwan-Tongues 資料集的聲音就是 Common Voice 那些志工的聲音，不是另一批人。這一層獨立於檔案層的證據，排除了「只借用 Common Voice 的中繼資料格式，音檔另外錄製」的可能。
 
-![說話人相似度分布（ReDimNet2-B6）](hist_redimnet2.png)
+![100 位 Taiwan-Tongues 說話人，每一位的聲音都最像同一 client_id 的 Common Voice 說話人（ReDimNet2-B6）](fig_speaker_match_redimnet2.png)
 
-![每位 Taiwan-Tongues 說話人：對自己的 Common Voice 保留錄音 vs 對最像的其他人](speaker_scatter_redimnet2.png)
+*圖 5-1：每一列是一位 Taiwan-Tongues 說話人。藍點是與同一 `client_id` 的 Common Voice 說話人的相似度，橘點是其他 199 位 Common Voice 說話人中最像的一位；比對只用 Taiwan-Tongues 沒有收錄的保留錄音。藍點 100 列全部在橘點右邊。差距最小的一列是 Common Voice 本身把同一個人登記成兩個 `client_id` 的情況，Taiwan-Tongues 原封不動地繼承了這個重複。*
+
+![Taiwan-Tongues 對 Common Voice 的相似度，和 Common Voice 自己內部的相似度一模一樣（ReDimNet2-B6）](fig_speaker_scores_redimnet2.png)
+
+*圖 5-2：兩段錄音的聲紋相似度分布。上兩列是同一人、下兩列是不同人；空心是只用 Common Voice 錄音互比的參考基準，實心是 Taiwan-Tongues 片段對 Common Voice 保留錄音的檢驗。同一 `client_id` 的檢驗配對中位數 0.74，與 Common Voice 內部同一人的 0.74 重合；不同人落在 0.24 附近，遠低於判定分界 0.434。*
+
+![每位 Taiwan-Tongues 說話人只和一位 Common Voice 說話人高度相似，而那一位就是同一個 client_id（ReDimNet2-B6）](fig_speaker_heatmap_redimnet2.png)
+
+*圖 5-3：100 位 Taiwan-Tongues 說話人（列）對 200 位 Common Voice 候選說話人（欄）的平均聲紋相似度。左半 100 欄是同 `client_id` 的保留錄音，右半 100 欄是不在 Taiwan-Tongues 內的對照說話人。唯一一條深色線就是「同一個 `client_id`」的對角線；隨機打亂標籤 200 次，平均只有 0.47% 命中（理論值 0.5%）。*
+
+ECAPA-TDNN 基線的同一組圖：[fig_speaker_match_ecapa.png](fig_speaker_match_ecapa.png)、[fig_speaker_scores_ecapa.png](fig_speaker_scores_ecapa.png)、[fig_speaker_heatmap_ecapa.png](fig_speaker_heatmap_ecapa.png)。圖由 `scripts/07_speaker_figures.py` 從 Tier 3 的輸出直接繪製，沒有重新計算聲紋。
 
 ## 6. 授權與揭露
 

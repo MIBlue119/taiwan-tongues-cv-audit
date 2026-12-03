@@ -27,7 +27,7 @@
 | `docs/02_method_research.md` | 指紋與說話人模型的方法調查 |
 | `docs/03_reproduce.md` | 重現步驟 |
 | `docs/04_report.md` | 完整報告 |
-| `scripts/` | 七個分析腳本、網站產生器、部署腳本 |
+| `scripts/` | 八個分析腳本、網站產生器、部署腳本 |
 | `results/` | 每一層的 `summary.json`、`report.md` 與明細表 |
 
 ## 方法
@@ -49,6 +49,7 @@ python scripts/03_fingerprint_audfprint.py
 python scripts/04_speaker_embedding.py
 python scripts/05_listening_examples.py   # 試聽範例與頻譜圖
 python scripts/06_mp3_tag_survey.py       # MP3 標籤統計
+python scripts/07_speaker_figures.py      # Tier 3 說明用圖
 python scripts/build_site.py
 ```
 
