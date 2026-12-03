@@ -1,0 +1,306 @@
+{
+  "tier": 3,
+  "title": "Speaker-embedding comparison: TT speakers vs CV client_ids on held-out CV audio",
+  "command": "scripts/04_speaker_embedding.py --sample data/sample --out results/04_speaker --models redimnet2,ecapa",
+  "timestamp": "2026-12-03 21:36:01 +0800",
+  "data": {
+    "manifest": "data/sample/manifest_B.csv",
+    "n_clips": 3000,
+    "clips_per_group": {
+      "B_cv_heldout": 1000,
+      "B_cv_other_speakers": 1000,
+      "B_tt": 1000
+    },
+    "n_speakers_tt": 100,
+    "n_speakers_cv_heldout": 100,
+    "n_speakers_cv_other": 100,
+    "duration_s": {
+      "median": 3.276,
+      "min": 0.696,
+      "max": 10.476,
+      "total_hours": 2.901839809027778
+    },
+    "sample_rate_model_input": 16000
+  },
+  "environment": {
+    "python": "3.11.4",
+    "torch": "2.9.1+cu128",
+    "torchaudio": "2.9.1+cu128",
+    "numpy": "2.4.6",
+    "pandas": "3.0.1",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "seed": 0,
+    "torch_hub_dir": "/mnt/HDD2/proj_bark/pretrained_model/torch/hub",
+    "speechbrain": "1.0.1",
+    "sklearn": "1.8.0"
+  },
+  "models": {
+    "redimnet2": {
+      "system": "ReDimNet2-B6 (large-margin fine-tuned), train set VoxBlink2+VoxCeleb2+CN-Celeb2",
+      "license": "MIT",
+      "torch_hub_repo": "PalabraAI/redimnet2:main",
+      "torch_hub_kwargs": {
+        "model_name": "b6",
+        "train_type": "lm",
+        "dataset": "vb2+vox2+cnc2_v0",
+        "pretrained": true
+      },
+      "weights_url": "https://github.com/PalabraAI/redimnet2/releases/download/v1.0.0/b6-vb2+vox2+cnc2_v0-lm.pt",
+      "weights_file": "/mnt/HDD2/proj_bark/pretrained_model/torch/hub/checkpoints/b6-vb2+vox2+cnc2_v0-lm.pt",
+      "weights_sha256": "287365f6f485b19e65e5176554f8f7123bfa8d85185f3d2c040eab51acec9868",
+      "hub_source_dir": "/mnt/HDD2/proj_bark/pretrained_model/torch/hub/PalabraAI_redimnet2_main",
+      "hub_source_sha256": {
+        "__init__.py": "a1035c35f9707dfc1b943252b2627e367c92eb2ace06bbdb1a0e39000494753b",
+        "redimnet2.py": "3b6bb2b9e8a5766d1286ea18b76f94cfacdd6e895cf4b996efbaf5c5f146dc5b"
+      },
+      "github_head_sha": "c5bbe0b76e37df698c403f8844e41304ceab6307",
+      "embedding_dim": 192,
+      "load_seconds": 1.7
+    },
+    "ecapa": {
+      "system": "SpeechBrain ECAPA-TDNN speaker encoder (VoxCeleb1+2)",
+      "license": "Apache-2.0",
+      "hf_repo": "speechbrain/spkrec-ecapa-voxceleb",
+      "hf_snapshot_commit": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+      "file_sha256": {
+        "classifier.ckpt": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535",
+        "embedding_model.ckpt": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+        "hyperparams.yaml": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41",
+        "label_encoder.ckpt": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9",
+        "mean_var_norm_emb.ckpt": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33"
+      },
+      "savedir": "results/04_speaker/_models/ecapa",
+      "embedding_dim": 192,
+      "load_seconds": 1.9
+    }
+  },
+  "results": {
+    "redimnet2": {
+      "calibration_cv_only": {
+        "n_target": 4500,
+        "n_nontarget": 1990000,
+        "eer": 0.03619603573422671,
+        "thr_eer": 0.43376976251602173,
+        "target_mean": 0.716068685054779,
+        "target_std": 0.1239791214466095,
+        "nontarget_mean": 0.24778114259243011,
+        "nontarget_std": 0.09974479675292969,
+        "thr_far0.01": 0.49061456322669983,
+        "frr_at_far0.01": 0.05977777777777778,
+        "thr_far0.001": 0.568798303604126,
+        "frr_at_far0.001": 0.11977777777777777
+      },
+      "test_tt_vs_cv_heldout_clips": {
+        "n_target": 10000,
+        "n_nontarget": 990000,
+        "eer": 0.03700808080808082,
+        "thr_eer": 0.43440741300582886,
+        "target_mean": 0.7124969959259033,
+        "target_std": 0.1255631446838379,
+        "nontarget_mean": 0.24301043152809143,
+        "nontarget_std": 0.1032002717256546,
+        "thr_far0.01": 0.4920685589313507,
+        "frr_at_far0.01": 0.0653,
+        "thr_far0.001": 0.5740157961845398,
+        "frr_at_far0.001": 0.1348,
+        "frac_target_above_thr_eer_cal": 0.9634,
+        "frac_nontarget_above_thr_eer_cal": 0.03748181818181818
+      },
+      "speaker_level": {
+        "n_tt_speakers": 100,
+        "n_cv_candidate_speakers": 200,
+        "top1_correct": 100,
+        "top1_accuracy": 1.0,
+        "true_rank_max": 1,
+        "margin_top1_top2_mean": 0.3409121537208557,
+        "margin_top1_top2_median": 0.3409922420978546,
+        "margin_top1_top2_min": 0.018857836723327637,
+        "own_minus_best_impostor_min": 0.018857836723327637,
+        "centroid_cos_own_mean": 0.9514682042598724,
+        "centroid_cos_own_min": 0.836703896522522,
+        "best_impostor_cos_max": 0.912860631942749,
+        "frac_median_above_thr_eer": 0.98,
+        "frac_median_above_thr_far1pct": 0.98,
+        "frac_median_above_thr_far0.1pct": 0.9,
+        "clip_level_top1_accuracy_vs_2000_cv_clips": 0.976,
+        "weakest_speakers": [
+          {
+            "cid16": "a551182b23d52029",
+            "centroid_cos_own": 0.9258105754852295,
+            "best_impostor_cos": 0.9069527387619019,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.5203131437301636,
+            "min_clip_cos_own": 0.3354002833366394
+          },
+          {
+            "cid16": "48c59b79d2c6eb2e",
+            "centroid_cos_own": 0.9220176339149475,
+            "best_impostor_cos": 0.8731017708778381,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.6073400974273682,
+            "min_clip_cos_own": 0.3924362063407898
+          },
+          {
+            "cid16": "27611abdbb1bedb6",
+            "centroid_cos_own": 0.971444845199585,
+            "best_impostor_cos": 0.912860631942749,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.80052649974823,
+            "min_clip_cos_own": 0.6020074486732483
+          },
+          {
+            "cid16": "7837e1cb853541c4",
+            "centroid_cos_own": 0.9792631268501282,
+            "best_impostor_cos": 0.9061123132705688,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.7753232717514038,
+            "min_clip_cos_own": 0.5944274067878723
+          },
+          {
+            "cid16": "179f002dbbaee593",
+            "centroid_cos_own": 0.836703896522522,
+            "best_impostor_cos": 0.6299415826797485,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.38291823863983154,
+            "min_clip_cos_own": 0.12567877769470215
+          }
+        ]
+      },
+      "shuffle_control": {
+        "method": "TT speaker labels replaced by a random draw (without replacement) from the 200 CV ids; centroid top-1 recomputed",
+        "n_repeats": 200,
+        "top1_accuracy_mean": 0.00475,
+        "top1_accuracy_max": 0.03,
+        "expected_chance": 0.005
+      },
+      "files": {
+        "scores_csv": "scores_redimnet2.csv (all 10000 same-client_id TT->CV-heldout trials + 50000 random different-client_id trials; full 1000x1000 matrix in score_matrices_redimnet2.npz)",
+        "speaker_table": "speaker_match_redimnet2.csv",
+        "histogram": "hist_redimnet2.png",
+        "scatter": "speaker_scatter_redimnet2.png",
+        "embeddings": "emb_redimnet2.npz"
+      }
+    },
+    "ecapa": {
+      "calibration_cv_only": {
+        "n_target": 4500,
+        "n_nontarget": 1990000,
+        "eer": 0.09112289223897266,
+        "thr_eer": 0.26732444763183594,
+        "target_mean": 0.47940927743911743,
+        "target_std": 0.1487158238887787,
+        "nontarget_mean": 0.13326218724250793,
+        "nontarget_std": 0.09669999778270721,
+        "thr_far0.01": 0.3920915722846985,
+        "frr_at_far0.01": 0.26622222222222225,
+        "thr_far0.001": 0.4853411316871643,
+        "frr_at_far0.001": 0.474
+      },
+      "test_tt_vs_cv_heldout_clips": {
+        "n_target": 10000,
+        "n_nontarget": 990000,
+        "eer": 0.10208383838383836,
+        "thr_eer": 0.2727106213569641,
+        "target_mean": 0.4748389720916748,
+        "target_std": 0.15060746669769287,
+        "nontarget_mean": 0.1432884782552719,
+        "nontarget_std": 0.09863650053739548,
+        "thr_far0.01": 0.40441444516181946,
+        "frr_at_far0.01": 0.2972,
+        "thr_far0.001": 0.5011516809463501,
+        "frr_at_far0.001": 0.531,
+        "frac_target_above_thr_eer_cal": 0.9034,
+        "frac_nontarget_above_thr_eer_cal": 0.11025555555555555
+      },
+      "speaker_level": {
+        "n_tt_speakers": 100,
+        "n_cv_candidate_speakers": 200,
+        "top1_correct": 99,
+        "top1_accuracy": 0.99,
+        "true_rank_max": 2,
+        "margin_top1_top2_mean": 0.29499185264110567,
+        "margin_top1_top2_median": 0.3071262240409851,
+        "margin_top1_top2_min": 0.0033537745475769043,
+        "own_minus_best_impostor_min": -0.0033537745475769043,
+        "centroid_cos_own_mean": 0.885667587518692,
+        "centroid_cos_own_min": 0.6282889246940613,
+        "best_impostor_cos_max": 0.8822318911552429,
+        "frac_median_above_thr_eer": 0.95,
+        "frac_median_above_thr_far1pct": 0.86,
+        "frac_median_above_thr_far0.1pct": 0.52,
+        "clip_level_top1_accuracy_vs_2000_cv_clips": 0.877,
+        "weakest_speakers": [
+          {
+            "cid16": "cb0f7f0efd912b14",
+            "centroid_cos_own": 0.6345533132553101,
+            "best_impostor_cos": 0.637907087802887,
+            "true_rank": 2,
+            "median_clip_cos_own": 0.1923302412033081,
+            "min_clip_cos_own": -0.05262023210525513
+          },
+          {
+            "cid16": "a551182b23d52029",
+            "centroid_cos_own": 0.8796805143356323,
+            "best_impostor_cos": 0.8681306838989258,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.3729538917541504,
+            "min_clip_cos_own": 0.04554899409413338
+          },
+          {
+            "cid16": "48c59b79d2c6eb2e",
+            "centroid_cos_own": 0.8810703158378601,
+            "best_impostor_cos": 0.8637727499008179,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.41468966007232666,
+            "min_clip_cos_own": 0.0867924615740776
+          },
+          {
+            "cid16": "27611abdbb1bedb6",
+            "centroid_cos_own": 0.9287959337234497,
+            "best_impostor_cos": 0.8822318911552429,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.5981320142745972,
+            "min_clip_cos_own": 0.3737364411354065
+          },
+          {
+            "cid16": "7837e1cb853541c4",
+            "centroid_cos_own": 0.9473263025283813,
+            "best_impostor_cos": 0.8627001047134399,
+            "true_rank": 1,
+            "median_clip_cos_own": 0.6057744026184082,
+            "min_clip_cos_own": 0.3491484522819519
+          }
+        ]
+      },
+      "shuffle_control": {
+        "method": "TT speaker labels replaced by a random draw (without replacement) from the 200 CV ids; centroid top-1 recomputed",
+        "n_repeats": 200,
+        "top1_accuracy_mean": 0.00485,
+        "top1_accuracy_max": 0.03,
+        "expected_chance": 0.005
+      },
+      "files": {
+        "scores_csv": "scores_ecapa.csv (all 10000 same-client_id TT->CV-heldout trials + 50000 random different-client_id trials; full 1000x1000 matrix in score_matrices_ecapa.npz)",
+        "speaker_table": "speaker_match_ecapa.csv",
+        "histogram": "hist_ecapa.png",
+        "scatter": "speaker_scatter_ecapa.png",
+        "embeddings": "emb_ecapa.npz"
+      }
+    }
+  },
+  "runtime_seconds": {
+    "decode": 1.9377620220184326,
+    "per_model": {
+      "redimnet2": 79.79841995239258,
+      "ecapa": 32.25684356689453
+    },
+    "total": 114.5726375579834
+  },
+  "interpretation": [
+    "redimnet2: 100/100 TT speakers are nearest (centroid cosine) to the CV speaker with the same client_id among 200 candidates (shuffled labels: 0.47 %); 98/100 have a median TT->own-CV-heldout clip cosine above the CV-only EER threshold (0.434, EER 3.62 %). TT->CV same-client_id scores (mean 0.712) sit where CV->CV same-speaker scores do (mean 0.716), i.e. TT voices behave like additional recordings of the CV speakers.",
+    "ecapa: 99/100 TT speakers are nearest (centroid cosine) to the CV speaker with the same client_id among 200 candidates (shuffled labels: 0.48 %); 95/100 have a median TT->own-CV-heldout clip cosine above the CV-only EER threshold (0.267, EER 9.11 %). TT->CV same-client_id scores (mean 0.475) sit where CV->CV same-speaker scores do (mean 0.479), i.e. TT voices behave like additional recordings of the CV speakers.",
+    "Both systems agree: the TT speakers ARE the CV speakers they are labelled with, measured on CV audio that is not in TT. This is incompatible with TT being an independent recording effort and corroborates Tiers 0-2 (file-level identity).",
+    "TT speakers whose voice does NOT best match their CV client_id (possible CV client_id noise, shared device/account, or very short clips): ecapa:cb0f7f0e (rank 2)."
+  ]
+}

@@ -76,13 +76,13 @@ def listen_html(root: str) -> str:
             f'<div><div class="lbl">Taiwan-Tongues <code>{e(it["tt_key"])}.mp3</code></div>'
             f'<audio controls preload="none" src="{tt["file"]}"></audio>'
             f'<div class="hash">SHA-256 {tt["sha256"][:16]}…{tt["sha256"][-8:]} · {tt["bytes"]} bytes</div>'
-            f'<img src="audio/{it["id"]}_tt.png" alt="TT spectrogram" loading="lazy"></div>'
+            f'<img src="audio/{it["id"]}_tt.png" alt="Taiwan-Tongues 頻譜圖" loading="lazy"></div>'
             f'<div><div class="lbl">Common Voice <code>{e(it["cv_filename"])}</code></div>'
             f'<audio controls preload="none" src="{cv["file"]}"></audio>'
             f'<div class="hash">SHA-256 {cv["sha256"][:16]}…{cv["sha256"][-8:]} · {cv["bytes"]} bytes</div>'
-            f'<img src="audio/{it["id"]}_cv.png" alt="CV spectrogram" loading="lazy"></div>'
+            f'<img src="audio/{it["id"]}_cv.png" alt="Common Voice 頻譜圖" loading="lazy"></div>'
             '</div>'
-            f'<div class="diff"><div class="lbl">|TT − CV| 差異頻譜（最大 {it["spectrogram_max_abs_diff_db"]:.2f} dB；'
+            f'<div class="diff"><div class="lbl">|Taiwan-Tongues − Common Voice| 差異頻譜（最大 {it["spectrogram_max_abs_diff_db"]:.2f} dB；'
             f'PCM 逐樣本相同：{pcm}）</div><img src="audio/{it["id"]}_diff.png" alt="difference spectrogram" loading="lazy"></div>'
             '</div>')
     out.append("</section>")
@@ -116,6 +116,9 @@ def main():
         # make links to repo-relative result files point at GitHub
         text = re.sub(r"\]\((results/[^)]+)\)", r"](https://github.com/MIBlue119/taiwan-tongues-cv-audit/blob/main/\1)", text)
         text = text.replace("<!-- LISTEN -->", listen_html(ROOT))
+        if src.startswith("results/"):
+            text = re.sub(r"^(#\s+.+)$", r"\1\n\n> 本頁為腳本自動產生的英文技術明細。名詞說明：**TT** = Taiwan-Tongues 資料集（`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`）；**CV** = Mozilla Common Voice。中文總結請見[研究報告](index.html)。",
+                          text, count=1, flags=re.M)
         m = re.search(r"^#\s+(.+)$", text, re.M)
         title = (m.group(1).strip() if m else label)
         with open(os.path.join(a.out, out), "w", encoding="utf-8") as fh:

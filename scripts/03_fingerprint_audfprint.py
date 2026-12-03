@@ -107,6 +107,13 @@ DEGRADATIONS = {
     "e_combined_a_c_d": [["-i", "{src}", "-ss", "0.3", "-af", "volume=-6dB",
                           "-c:a", "libmp3lame", "-b:a", "32k", "{dst}"]],
 }
+RECIPE_TEXT = {
+    "a_mp3_32kbps": "re-encode MP3 32 kbps (`-c:a libmp3lame -b:a 32k`)",
+    "b_resample16k_mp3_48k_64kbps": "16 kHz WAV (`-ar 16000`) then MP3 48 kHz 64 kbps (`-ar 48000 -b:a 64k`)",
+    "c_trim_start_0.3s": "cut 0.3 s from start (`-ss 0.3`), MP3 64 kbps",
+    "d_gain_minus6dB": "gain -6 dB (`-af volume=-6dB`), MP3 64 kbps",
+    "e_combined_a_c_d": "(a)+(c)+(d): `-ss 0.3 -af volume=-6dB -b:a 32k`",
+}
 
 
 def log(msg: str) -> None:
@@ -373,6 +380,7 @@ def main():
             "neg_best_name": neg[0]["name"] if neg else "",
             "neg_best_score": neg[0]["score"] if neg else 0,
             "neg_best_frac": round(neg[0]["score"] / len(h), 4) if (neg and len(h)) else 0.0,
+            "neg_best_span_s": neg[0]["span_s"] if neg else np.nan,
         })
     q = pd.DataFrame(rows)
 
@@ -388,7 +396,7 @@ def main():
                                       np.where(q.accepted, "FP_wrong_match", "FN")))
     q.to_csv(os.path.join(out, "query_results.csv"), index=False)
     q[["key", "tt_path", "locale", "query_dur_s", "query_hashes", "neg_best_name", "neg_best_score",
-       "neg_best_frac"]].to_csv(os.path.join(out, "negative_control.csv"), index=False)
+       "neg_best_frac", "neg_best_span_s"]].to_csv(os.path.join(out, "negative_control.csv"), index=False)
 
     with_ref = q[q.has_counterpart]
     mism = with_ref[~with_ref.top1_is_true].copy()
@@ -422,6 +430,7 @@ def main():
                 "query_dur_s": round(dur, 3), "query_hashes": int(len(h)),
                 "top1_name": top["name"] if top else "", "top1_score": top["score"] if top else 0,
                 "top1_offset_s": top["offset_s"] if top else np.nan,
+                "top1_span_s": top["span_s"] if top else np.nan,
                 "top1_frac": round(top["score"] / len(h), 4) if (top and len(h)) else 0.0,
                 "top1_is_true": bool(top and top["name"] == truth), "true_rank": tr,
                 "true_score": cands[tr]["score"] if tr >= 0 else 0,

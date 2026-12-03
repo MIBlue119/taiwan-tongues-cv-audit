@@ -13,8 +13,8 @@
 | zh-TW 片段 | 84,515 / 84,515 來自 Common Voice zh-TW |
 | zh-CN 片段 | 28,286 / 35,497 有對照，100% 相同；其餘 7,211 個鏡像缺檔 |
 | zh-CN 文字 | Common Voice 簡體句子經 OpenCC 轉為繁體 |
-| 聲學指紋（audfprint） | 見 `results/03_fingerprint/` |
-| 說話人 embedding | 見 `results/04_speaker/` |
+| 聲學指紋（audfprint，3,787 個抽樣） | 3,366 / 3,366 有對照者 top-1 命中；重編碼、裁切、改音量後仍 100% |
+| 說話人 embedding（ReDimNet2-B6，100 位說話人） | 100 / 100 與 Common Voice 同一 `client_id` 的未收錄錄音相符 |
 
 資料集沒有重新錄製，也沒有重新編碼。資料卡沒有提到 Common Voice，並以 TRAIL 授權取代原本的 CC0。
 
@@ -35,7 +35,7 @@
 1. **Tier 0**：比對 TSV 與 tar 內 JSON 的每一個欄位。
 2. **Tier 1**：計算全部 120,012 個 MP3 的 MD5 與 SHA-256，對照 Common Voice 鏡像中的 MP3。
 3. **Tier 2**：用 audfprint 做聲學指紋，並測試重新編碼、重取樣、裁切、改音量後是否仍可辨認。
-4. **Tier 3**：用 ReDimNet2-B6 與 ECAPA-TDNN 比對說話人。對照用的是 TT 沒有收錄的 Common Voice 錄音。
+4. **Tier 3**：用 ReDimNet2-B6 與 ECAPA-TDNN 比對說話人。對照用的是 Taiwan-Tongues 資料集沒有收錄的 Common Voice 錄音。
 
 ## 快速重現
 

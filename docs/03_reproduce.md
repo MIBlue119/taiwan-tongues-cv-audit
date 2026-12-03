@@ -45,7 +45,7 @@ python scripts/03_fingerprint_audfprint.py
 # Tier 3：說話人 embedding（約 10 分鐘，GPU）
 python scripts/04_speaker_embedding.py
 
-# 試聽範例（6 組 TT/CV 同名片段、頻譜圖與差異圖）→ site/audio/, site/listen.json
+# 試聽範例（10 組 Taiwan-Tongues／Common Voice 同名片段、頻譜圖與差異圖）→ site/audio/, site/listen.json
 python scripts/05_listening_examples.py
 
 # 產生靜態報告網站
@@ -59,5 +59,5 @@ bash scripts/deploy_cloudflare.sh
 ## 4. 已知限制
 
 - zh-CN 只有部分對照（28,286 / 35,497）。要補齊需官方 zh-CN 語料。
-- Hugging Face 鏡像不是 Mozilla 官方發布管道。本研究以「TT 檔案與鏡像檔案位元組相同」為事實陳述；鏡像是否忠於官方檔案，可由任何持有官方檔案的人重跑 Tier 1 確認。
+- Hugging Face 鏡像不是 Mozilla 官方發布管道。本研究以「Taiwan-Tongues 資料集檔案與鏡像檔案位元組相同」為事實陳述；鏡像是否忠於官方檔案，可由任何持有官方檔案的人重跑 Tier 1 確認。
 - 隨機抽樣固定種子 20251203；改變種子會改變 Tier 2 / Tier 3 的樣本，但不應改變結論。

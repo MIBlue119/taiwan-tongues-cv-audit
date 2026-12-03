@@ -17,3 +17,5 @@ results/**/*.csv
 results/**/*.csv.gz
 !results/02_audio_hash/*.csv.gz
 site/
+!results/03_fingerprint/*.csv
+!results/04_speaker/speaker_match_*.csv

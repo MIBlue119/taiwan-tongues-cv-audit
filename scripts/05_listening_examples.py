@@ -7,8 +7,8 @@ For each pair (same Common Voice filename) it writes to <out>/audio/:
   <id>_diff.png                       |S_tt - S_cv| in dB, same colour scale -> all-black if identical
 and <out>/listen.json with md5/sha256, duration, sample rate, sentence and client_id of each pair.
 
-Pairs are chosen deterministically from data/sample/manifest_A.csv: zh-TW 48 kHz, zh-TW 32 kHz,
-one from the TT test split, two zh-CN, plus one long clip. Seed 20251203.
+Ten pairs are chosen deterministically from data/sample/manifest_A.csv: zh-TW 48 kHz, zh-TW 32 kHz,
+one from the Taiwan-Tongues test split, two zh-CN, one long clip, plus four more random zh-TW clips. Seed 20251203.
 """
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sample", default="data/sample")
     ap.add_argument("--out", default="site")
-    ap.add_argument("--n-extra", type=int, default=0, help="additional random zh-TW pairs")
+    ap.add_argument("--n-extra", type=int, default=4, help="additional random zh-TW pairs")
     a = ap.parse_args()
     rng = random.Random(SEED)
     man = pd.read_csv(os.path.join(a.sample, "manifest_A.csv"), dtype=str, keep_default_na=False)
@@ -115,7 +115,7 @@ def main():
             pcm_equal = bool(len(y1) == len(y2) and np.array_equal(y1, y2))
         else:
             n = min(S1.shape[1], S2.shape[1]); D = np.abs(S1[:, :n] - S2[:, :n]); diff_max = float("nan"); pcm_equal = False
-        draw(D, (ax1[0], ax1[1][:D.shape[1]]), os.path.join(adir, f"{pid}_diff.png"), f"|TT - CV|  max diff {diff_max:.2f} dB", vmin=0, vmax=40, cmap="gray_r")
+        draw(D, (ax1[0], ax1[1][:D.shape[1]]), os.path.join(adir, f"{pid}_diff.png"), f"|Taiwan-Tongues - Common Voice|  max diff {diff_max:.2f} dB", vmin=0, vmax=40, cmap="gray_r")
         rec["identical_bytes"] = rec["tt"]["sha256"] == rec["cv"]["sha256"]
         rec["identical_pcm"] = pcm_equal
         rec["spectrogram_max_abs_diff_db"] = diff_max

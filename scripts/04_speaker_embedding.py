@@ -285,6 +285,16 @@ def eer_and_thresholds(target: np.ndarray, nontarget: np.ndarray) -> dict:
     return res
 
 
+def near_duplicates(C: np.ndarray, names: list[str], heldout: set, thr: float) -> list[dict]:
+    """Pairs of distinct speaker centroids whose cosine exceeds thr (possible duplicate client_ids)."""
+    S = C @ C.T
+    a, b = np.triu_indices(len(names), 1)
+    hits = [(float(S[i, j]), i, j) for i, j in zip(a, b) if S[i, j] > thr]
+    return [{"a_cid16": names[i][:16], "a_group": "B_cv_heldout" if names[i] in heldout else "B_cv_other_speakers",
+             "b_cid16": names[j][:16], "b_group": "B_cv_heldout" if names[j] in heldout else "B_cv_other_speakers",
+             "centroid_cos": round(c, 3)} for c, i, j in sorted(hits, reverse=True)]
+
+
 def centroids(E: np.ndarray, labels: np.ndarray, order: list[str]) -> np.ndarray:
     C = np.stack([E[labels == l].mean(axis=0) for l in order])
     return C / np.linalg.norm(C, axis=1, keepdims=True)
@@ -345,9 +355,14 @@ def analyse_model(name: str, E: np.ndarray, man: pd.DataFrame, out: Path, seed: 
         rank = int(np.where(order[i] == true_j)[0][0]) + 1
         own = S[cid_tt == s][:, cid_ho == s]  # (10, 10) TT clips -> own CV held-out clips
         impostor_best = float(np.delete(SC[i], true_j).max())
+        tt_self = Ett[cid_tt == s] @ Ett[cid_tt == s].T
+        ho_self = Eho[cid_ho == s] @ Eho[cid_ho == s].T
+        iu_t, iu_h = np.triu_indices(len(tt_self), 1), np.triu_indices(len(ho_self), 1)
         rows.append({
             "client_id": s,
             "cid16": s[:16],
+            "within_tt_median_cos": float(np.median(tt_self[iu_t])) if len(iu_t[0]) else np.nan,
+            "within_cv_heldout_median_cos": float(np.median(ho_self[iu_h])) if len(iu_h[0]) else np.nan,
             "n_tt_clips": int((cid_tt == s).sum()),
             "n_cv_heldout_clips": int((cid_ho == s).sum()),
             "centroid_cos_own": float(SC[i, true_j]),
@@ -388,6 +403,11 @@ def analyse_model(name: str, E: np.ndarray, man: pd.DataFrame, out: Path, seed: 
         "frac_median_above_thr_far1pct": float(spk["median_above_thr_far1pct"].mean()),
         "frac_median_above_thr_far0.1pct": float(spk["median_above_thr_far0.1pct"].mean()),
         "clip_level_top1_accuracy_vs_2000_cv_clips": clip_top1,
+        "near_duplicate_pairs_threshold": 0.8,
+        "cv_cv_near_duplicate_pairs": near_duplicates(C_cv, cv_spk, set(ho_spk), 0.8),
+        "tt_tt_near_duplicate_pairs": near_duplicates(C_tt, tt_spk, set(tt_spk), 0.8),
+        "low_cohesion_speakers_cv_heldout": spk[spk["within_cv_heldout_median_cos"] < thr][
+            ["cid16", "within_cv_heldout_median_cos", "within_tt_median_cos", "true_rank"]].to_dict("records"),
         "weakest_speakers": spk.head(5)[["cid16", "centroid_cos_own", "best_impostor_cos", "true_rank",
                                          "median_clip_cos_own", "min_clip_cos_own"]].to_dict("records"),
     }
@@ -622,6 +642,18 @@ def write_report(summary: dict, out: Path) -> None:
                 L.append(f"| `{w['cid16']}` | {w['centroid_cos_own']:.3f} | {w['best_impostor_cos']:.3f} | {w['true_rank']} | "
                          f"{w['median_clip_cos_own']:.3f} | {w['min_clip_cos_own']:.3f} |")
             L.append("")
+        L.append("## Data-quality notes (CV client_id noise visible in both corpora)\n")
+        L.append("Speaker centroids closer than 0.8 cosine are almost certainly the same person under two `client_id`s; "
+                 "speakers whose own CV held-out clips cohere below the EER threshold likely mix voices or devices.\n")
+        for m, r in res.items():
+            s = r["speaker_level"]
+            cvd = ", ".join(f"`{p['a_cid16'][:8]}`/`{p['b_cid16'][:8]}` {p['centroid_cos']:.3f}" for p in s["cv_cv_near_duplicate_pairs"]) or "none"
+            ttd = ", ".join(f"`{p['a_cid16'][:8]}`/`{p['b_cid16'][:8]}` {p['centroid_cos']:.3f}" for p in s["tt_tt_near_duplicate_pairs"]) or "none"
+            low = ", ".join(f"`{w['cid16'][:8]}` (within-CV {w['within_cv_heldout_median_cos']:.2f}, within-TT "
+                            f"{w['within_tt_median_cos']:.2f}, rank {w['true_rank']})" for w in s["low_cohesion_speakers_cv_heldout"]) or "none"
+            L.append(f"- **{m}**: near-duplicate CV speaker pairs (CV audio only): {cvd}. Near-duplicate TT speaker pairs "
+                     f"(TT audio only): {ttd}. TT speakers whose CV held-out clips cohere below thr@EER: {low}.")
+        L.append("")
         L.append("## Interpretation\n")
         for line in summary["interpretation"]:
             L.append(f"- {line}")
@@ -665,6 +697,17 @@ def interpret(results: dict) -> list[str]:
         if r:
             weak += [f"{m}:{w['cid16'][:8]} (rank {w['true_rank']})" for w in r["speaker_level"]["weakest_speakers"]
                      if w["true_rank"] > 1]
+    for m, r in results.items():
+        if not r:
+            continue
+        cvp = {tuple(sorted((p["a_cid16"], p["b_cid16"]))) for p in r["speaker_level"]["cv_cv_near_duplicate_pairs"]}
+        ttp = {tuple(sorted((p["a_cid16"], p["b_cid16"]))) for p in r["speaker_level"]["tt_tt_near_duplicate_pairs"]}
+        both = cvp & ttp
+        if both:
+            lines.append(f"{m}: {len(both)} near-duplicate client_id pair(s) seen in CV-only audio recur as the same pairs "
+                         f"in TT-only audio ({', '.join(a[:8] + '/' + b[:8] for a, b in sorted(both))}): CV's own "
+                         "speaker-label noise is reproduced in TT, which is expected for a copy and not for an "
+                         "independent collection.")
     if weak:
         lines.append("TT speakers whose voice does NOT best match their CV client_id (possible CV client_id noise, "
                      "shared device/account, or very short clips): " + ", ".join(weak) + ".")

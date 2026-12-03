@@ -37,7 +37,7 @@ GitHub 專案說明中的「台灣大哥大」並未出現在決標公告的得�
 - `mozilla-foundation/common_voice_*` 在 Hugging Face 上的官方版本已下架（目前 repo 只剩 2 個檔案）。
 - 本研究使用的對照副本：
   - zh-TW：`OpenFormosa/common_voice_25_zh-TW`（Common Voice Scripted Speech 25.0，`cv-corpus-25.0-2026-03-09`，含 Mozilla 原始 `source/*.tsv` 與原始 MP3 位元組）。
-  - zh-CN：`keeve101/common-voice-21.0-2025-03-14-zh-CN-split`（CV 21.0 官方 train/dev/test）、`masuidrive/cv-corpus-17.0-zh-CN-client_id-grouped`（CV 17.0 子集）。這兩者都不是完整語料，所以 zh-CN 只能做部分覆蓋的比對。
+  - zh-CN：`keeve101/common-voice-21.0-2025-03-14-zh-CN-split`（Common Voice 21.0 官方 train/dev/test）、`masuidrive/cv-corpus-17.0-zh-CN-client_id-grouped`（Common Voice 17.0 子集）。這兩者都不是完整語料，所以 zh-CN 只能做部分覆蓋的比對。
 
 ### Common Voice 的檔案特徵（可當作指紋）
 
