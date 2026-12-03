@@ -67,17 +67,26 @@ Every TT clip (1,000) against every CV held-out clip (1,000). 'Same' = same `cli
 | `27611abdbb1bedb6` | 0.929 | 0.882 | 1 | 0.598 | 0.374 |
 | `7837e1cb853541c4` | 0.947 | 0.863 | 1 | 0.606 | 0.349 |
 
+## Data-quality notes (CV client_id noise visible in both corpora)
+
+Speaker centroids closer than 0.8 cosine are almost certainly the same person under two `client_id`s; speakers whose own CV held-out clips cohere below the EER threshold likely mix voices or devices.
+
+- **redimnet2**: near-duplicate CV speaker pairs (CV audio only): `27611abd`/`7837e1cb` 0.914, `6696ad3e`/`e0b29d86` 0.907, `48c59b79`/`a551182b` 0.901. Near-duplicate TT speaker pairs (TT audio only): `27611abd`/`7837e1cb` 0.909, `48c59b79`/`a551182b` 0.897. TT speakers whose CV held-out clips cohere below thr@EER: `179f002d` (within-CV 0.39, within-TT 0.36, rank 1).
+- **ecapa**: near-duplicate CV speaker pairs (CV audio only): `27611abd`/`7837e1cb` 0.855, `48c59b79`/`a551182b` 0.839. Near-duplicate TT speaker pairs (TT audio only): `48c59b79`/`a551182b` 0.879, `27611abd`/`7837e1cb` 0.878. TT speakers whose CV held-out clips cohere below thr@EER: `cb0f7f0e` (within-CV 0.21, within-TT 0.33, rank 2), `9938e11d` (within-CV 0.16, within-TT 0.43, rank 1), `179f002d` (within-CV 0.20, within-TT 0.13, rank 1), `9c92f612` (within-CV 0.26, within-TT 0.46, rank 1), `a80a5a5e` (within-CV 0.24, within-TT 0.20, rank 1), `95c9008d` (within-CV 0.20, within-TT 0.30, rank 1).
+
 ## Interpretation
 
 - redimnet2: 100/100 TT speakers are nearest (centroid cosine) to the CV speaker with the same client_id among 200 candidates (shuffled labels: 0.47 %); 98/100 have a median TT->own-CV-heldout clip cosine above the CV-only EER threshold (0.434, EER 3.62 %). TT->CV same-client_id scores (mean 0.712) sit where CV->CV same-speaker scores do (mean 0.716), i.e. TT voices behave like additional recordings of the CV speakers.
 - ecapa: 99/100 TT speakers are nearest (centroid cosine) to the CV speaker with the same client_id among 200 candidates (shuffled labels: 0.48 %); 95/100 have a median TT->own-CV-heldout clip cosine above the CV-only EER threshold (0.267, EER 9.11 %). TT->CV same-client_id scores (mean 0.475) sit where CV->CV same-speaker scores do (mean 0.479), i.e. TT voices behave like additional recordings of the CV speakers.
 - Both systems agree: the TT speakers ARE the CV speakers they are labelled with, measured on CV audio that is not in TT. This is incompatible with TT being an independent recording effort and corroborates Tiers 0-2 (file-level identity).
+- redimnet2: 2 near-duplicate client_id pair(s) seen in CV-only audio recur as the same pairs in TT-only audio (27611abd/7837e1cb, 48c59b79/a551182b): CV's own speaker-label noise is reproduced in TT, which is expected for a copy and not for an independent collection.
+- ecapa: 2 near-duplicate client_id pair(s) seen in CV-only audio recur as the same pairs in TT-only audio (27611abd/7837e1cb, 48c59b79/a551182b): CV's own speaker-label noise is reproduced in TT, which is expected for a copy and not for an independent collection.
 - TT speakers whose voice does NOT best match their CV client_id (possible CV client_id noise, shared device/account, or very short clips): ecapa:cb0f7f0e (rank 2).
 
 ## Outputs
 
 `emb_<model>.npz` (L2-normalised embeddings + manifest columns), `scores_<model>.csv` (all same-client_id TT->CV-heldout trials + up to 50,000 random different-client_id trials), `score_matrices_<model>.npz` (full TT x CV-held-out clip matrix and TT-speaker x CV-speaker centroid matrix), `speaker_match_<model>.csv` (one row per TT speaker), `hist_<model>.png`, `speaker_scatter_<model>.png`, `summary.json`.
 
-Runtime: total 115 s (decode 2 s; redimnet2 80 s; ecapa 32 s).
+Runtime: total 98 s (decode 2 s; redimnet2 67 s; ecapa 28 s).
 
 Command: `scripts/04_speaker_embedding.py --sample data/sample --out results/04_speaker --models redimnet2,ecapa`

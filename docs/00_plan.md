@@ -2,7 +2,7 @@
 
 ## 問題
 
-Hugging Face 資料集 `adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`的資料卡說它是「Taiwan-Tongues-ASR-CE 專案收集與處理的語音語料」。外界質疑它只是把 Mozilla Common Voice的 zh-TW / zh-CN 錄音換名後重新上傳。
+Hugging Face 資料集 `adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`的資料卡說它是「Taiwan-Tongues-ASR-CE 專案收集與處理的語音語料」。外界質疑它只是把 Mozilla Common Voice 的 zh-TW / zh-CN 錄音換名後重新上傳。
 
 本研究要回答三個可檢驗的問題：
 

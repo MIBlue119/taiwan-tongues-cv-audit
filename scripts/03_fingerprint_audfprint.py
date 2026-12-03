@@ -453,6 +453,39 @@ def main():
                 "score_retained_vs_original_median": float((g.true_score / g.orig_score).median()),
             }
 
+    # ---- alternative decision rules (for the report): score-only thresholds and a
+    # length-normalised rule; chance matches scale with clip length, true matches do not.
+    def evaluate_rule(min_score, min_frac):
+        acc_q = (q.top1_score >= min_score) & (q.top1_frac >= min_frac)
+        r = {"min_score": int(min_score), "min_frac": float(min_frac),
+             "TP": int((acc_q & q.top1_is_true).sum()),
+             "FN": int((q.has_counterpart & ~(acc_q & q.top1_is_true)).sum()),
+             "FP": int((acc_q & ~q.top1_is_true).sum()),
+             "negatives_accepted": int(((q.neg_best_score >= min_score) & (q.neg_best_frac >= min_frac)).sum())}
+        if len(deg_df):
+            acc_d = (deg_df.top1_score >= min_score) & (deg_df.top1_frac >= min_frac) & deg_df.top1_is_true
+            r["degraded_detected"] = {c: float(g.mean()) for c, g in acc_d.groupby(deg_df.condition)}
+            r["degraded_detected_min"] = float(min(r["degraded_detected"].values()))
+        return r
+    alternatives = {
+        "primary_p99.9": evaluate_rule(thr, 0.0),
+        "zero_fp_max_neg_plus_1": evaluate_rule(thr_zero_fp, 0.0),
+        "primary_plus_frac_0.10": evaluate_rule(thr, 0.10),
+    }
+    fp_rows = q[q.decision.str.startswith("FP")]
+    fp_details = []
+    for r in fp_rows.itertuples():
+        t = os.path.basename(r.top1_name)
+        tm, qm = meta.get(t, {}), meta.get(r.cv_filename, {})
+        fp_details.append({
+            "key": r.key, "locale": r.locale, "query_dur_s": r.query_dur_s, "query_hashes": int(r.query_hashes),
+            "top1_name": r.top1_name, "top1_score": int(r.top1_score), "top1_frac": float(r.top1_frac),
+            "top1_span_s": float(r.top1_span_s), "top1_offset_s": float(r.top1_offset_s),
+            "same_client": bool(qm.get("client_id") and qm.get("client_id") == tm.get("client_id")),
+            "same_sentence": bool(qm.get("sentence") and qm.get("sentence") == tm.get("sentence")),
+            "top1_locale": tm.get("locale", ""),
+        })
+
     # ---- summary
     n_ref = len(with_ref)
     summary = {
@@ -494,6 +527,12 @@ def main():
             "TP": int((with_ref.decision == "TP").sum()),
             "FN": int((with_ref.decision == "FN").sum()),
             "FP": int(q.decision.str.startswith("FP").sum()),
+            "fp_details": fp_details,
+            "alternative_rules": alternatives,
+        },
+        "matched_span_s": {
+            "true_pairs": summarize_scores(with_ref.top1_span_s.dropna()),
+            "negative_control": summarize_scores(q.neg_best_span_s.dropna()),
         },
         "degraded": deg_summary,
         "runtime_s": round(time.time() - t_start, 1),
@@ -526,7 +565,9 @@ def write_report(out, s, q, mism, deg_df, args, sample):
              f"minimum {s['true_pairs']['score']['p0']:.0f}; the matched fraction of query hashes is "
              f"median {100 * s['true_pairs']['score_frac_of_query_hashes']['p50']:.0f}% "
              f"(min {100 * s['true_pairs']['score_frac_of_query_hashes']['p0']:.0f}%). "
-             f"Time offset is 0 for all but {s['true_pairs']['offset_s_nonzero']} pairs.")
+             + ("The time offset is 0 s for every pair, as expected for a verbatim copy."
+                if s['true_pairs']['offset_s_nonzero'] == 0 else
+                f"Time offset is non-zero for {s['true_pairs']['offset_s_nonzero']} pairs."))
     L.append(f"- False-match baseline (every TT clip against 5,000 CV clips that are *not* in TT): "
              f"median {s['negative_control']['score']['p50']:.0f}, 99.9th percentile "
              f"{s['negative_control']['score']['p99.9']:.0f}, maximum {s['negative_control']['score']['p100']:.0f}.")
@@ -538,7 +579,7 @@ def write_report(out, s, q, mism, deg_df, args, sample):
     L.append(f"- Smallest margin between the true match and the best wrong candidate in the full index: "
              f"{s['true_pairs']['min_margin_true_minus_best_wrong']} landmarks.")
     if s["degraded"]:
-        worst = min(s["degraded"].items(), key=lambda kv: kv[1]["detected_at_threshold"])
+        worst = min(s["degraded"].items(), key=lambda kv: (kv[1]["detected_at_threshold"], kv[1]["score"]["p50"]))
         L.append(f"- Robustness simulation ({next(iter(s['degraded'].values()))['n']} clips x {len(s['degraded'])} "
                  f"degradations): top-1 accuracy {min(v['top1_accuracy'] for v in s['degraded'].values()) * 100:.1f}-"
                  f"{max(v['top1_accuracy'] for v in s['degraded'].values()) * 100:.1f}%; the hardest condition "
@@ -604,7 +645,8 @@ def write_report(out, s, q, mism, deg_df, args, sample):
     L.append("## Results\n")
     L.append("### True pairs vs. false-match baseline\n")
     L.append("Score = number of time-consistent common landmarks (audfprint `filtered count`). "
-             "`frac` = score / number of hashes in the query clip.\n")
+             "`frac` = score / number of hashes in the query clip; it can slightly exceed 1.0 for identical audio "
+             "because the +-2-frame window also counts hashes that recur at neighbouring frames.\n")
     tpf = s["true_pairs"]["score_frac_of_query_hashes"]
     ngf = s["negative_control"]["score_frac_of_query_hashes"]
     L.append(md_table(["set", "n", "min", "p1", "p5", "median", "p95", "p99.9", "max", "median frac"], [
@@ -633,6 +675,30 @@ def write_report(out, s, q, mism, deg_df, args, sample):
     ]))
     L.append("Clips without a counterpart on disk are the ~420 zh-CN TT clips for which no CV mirror had the file "
              "(see Tier 1); they are queried as an additional negative set.\n")
+    fpd = s["threshold"]["fp_details"]
+    if fpd:
+        L.append(f"#### The {len(fpd)} false positive(s)\n")
+        L.append(md_table(["key", "locale", "dur s", "hashes", "top-1", "score", "frac", "matched span s", "offset s",
+                           "same speaker", "same sentence"],
+                          [[d["key"], d["locale"], d["query_dur_s"], d["query_hashes"], os.path.basename(d["top1_name"]),
+                            d["top1_score"], f"{d['top1_frac']:.3f}", f"{d['top1_span_s']:.2f}", f"{d['top1_offset_s']:.2f}",
+                            d["same_client"], d["same_sentence"]] for d in fpd]))
+        L.append(f"These are chance coincidences, not shared recordings: the matched landmarks are ~2% of the query's "
+                 f"hashes (true pairs: >= {100 * s['true_pairs']['score_frac_of_query_hashes']['p0']:.0f}%; degraded copies: "
+                 f">= {100 * min(v['score_frac_of_query_hashes']['p0'] for v in s['degraded'].values()):.0f}%) and span "
+                 f"well under 0.1 s of audio (true pairs: median {s['matched_span_s']['true_pairs']['p50']:.1f} s), on long "
+                 f"clips whose many hashes give more opportunities for random collisions. Negative-control scores grow "
+                 f"weakly with clip length for the same reason.\n" if s["degraded"] else "")
+    L.append("#### Alternative decision rules\n")
+    alt = s["threshold"]["alternative_rules"]
+    L.append(md_table(["rule", "TP", "FN", "FP", "negatives accepted", "degraded detected (min over conditions)"],
+                      [[name.replace("_", " ") + f" (score >= {r['min_score']}" + (f", frac >= {r['min_frac']:.2f})" if r["min_frac"] else ")"),
+                        r["TP"], r["FN"], r["FP"], r["negatives_accepted"],
+                        f"{100 * r['degraded_detected_min']:.1f}%" if "degraded_detected_min" in r else "-"]
+                       for name, r in alt.items()]))
+    L.append("Either raising the score threshold to the maximum false score + 1, or adding a length-normalised "
+             "criterion (matched fraction >= 0.10), removes all false positives while keeping every true pair; "
+             "the only cost is a slightly lower catch rate on the very shortest heavily degraded clips.\n")
     L.append("### Top-1 mismatches\n")
     if len(mism) == 0:
         L.append("None: every TT clip with a reference on disk returned that reference at rank 1.\n")
@@ -649,8 +715,7 @@ def write_report(out, s, q, mism, deg_df, args, sample):
                  "original. Expected offset: 0 s for (a), (b), (d) and 0.3 s for (c), (e).\n")
         L.append(md_table(["condition", "ffmpeg recipe", "top-1 acc", "detected (score >= thr)", "true in top-10",
                            "score min / p5 / median", "score retained (median)", "frac median", "best wrong max", "offset median s"],
-                          [[c, " ; ".join(" ".join(x for x in cmd if x not in ("{src}", "{dst}", "-i")).replace("{tmp}", "tmp")
-                                          for cmd in DEGRADATIONS[c]),
+                          [[c, RECIPE_TEXT[c],
                             f"{100 * v['top1_accuracy']:.1f}%", f"{100 * v['detected_at_threshold']:.1f}%",
                             f"{100 * v['true_in_top10']:.1f}%",
                             f"{v['score']['p0']:.0f} / {v['score']['p5']:.0f} / {v['score']['p50']:.0f}",

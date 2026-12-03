@@ -129,7 +129,7 @@ Taiwan-Tongues 片段對 Common Voice 保留錄音的同人分數，與 Common V
 
 | 項目 | Common Voice | Taiwan-Tongues 資料集 |
 |---|---|---|
-| 授權 | CC0 1.0（公有領域貢獻） | `license: other`；LICENSE 檔為 TRAIL – TWM Responsible AI License v0.1（2025-09-30），含 copyleft 與用途限制 |
+| 授權 | CC0 1.0（公有領域貢獻） | `license: other`；LICENSE 檔為 TRAIL v0.1（TWM Responsible AI License，2025-09-30），含 copyleft 與用途限制 |
 | 來源說明 | Mozilla、MozTW 社群、g0v、志工錄音者 | 「Taiwan-Tongues-ASR-CE 專案收集與處理的語音語料」；未提及 Common Voice |
 | 發布平台條款 | Mozilla Data Collective 條款禁止鏡像或轉載到其他平台（Terms §2(b)(ix)） | 轉載到 Hugging Face |
 

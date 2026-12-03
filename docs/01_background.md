@@ -7,7 +7,7 @@
 | Hugging Face 位址 | <https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw> |
 | 發布組織 | `adi-gov-tw`（GitHub 組織名稱：數位發展部 數位產業署 Administration for Digital Industries, moda） |
 | 建立時間 / 最後更新 | 2025-10-01 / 2025-12-22（HF API） |
-| 授權 | `license: other`，LICENSE 檔為 **TRAIL – TWM Responsible AI License v0.1（2025-09-30）** |
+| 授權 | `license: other`，LICENSE 檔為 **TRAIL v0.1（TWM Responsible AI License，2025-09-30）** |
 | 格式 | WebDataset tar（`train/train-000000..000023.tar`、`test/test-000000.tar`）＋ `train.tsv`、`test.tsv` |
 | 規模 | 30 個檔案，約 3.8 GB；train 118,695 筆、test 1,317 筆 |
 | 資料卡宣稱 | 「本資料集為 Taiwan-Tongues-ASR-CE 專案所使用的預訓練資料」「專案收集與處理的語音語料」「特別聚焦於台灣多樣的語音特徵」 |

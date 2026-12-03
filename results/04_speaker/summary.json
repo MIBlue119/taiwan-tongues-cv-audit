@@ -2,7 +2,7 @@
   "tier": 3,
   "title": "Speaker-embedding comparison: TT speakers vs CV client_ids on held-out CV audio",
   "command": "scripts/04_speaker_embedding.py --sample data/sample --out results/04_speaker --models redimnet2,ecapa",
-  "timestamp": "2026-12-03 21:36:01 +0800",
+  "timestamp": "2026-12-03 21:39:14 +0800",
   "data": {
     "manifest": "data/sample/manifest_B.csv",
     "n_clips": 3000,
@@ -72,7 +72,7 @@
       },
       "savedir": "results/04_speaker/_models/ecapa",
       "embedding_dim": 192,
-      "load_seconds": 1.9
+      "load_seconds": 0.8
     }
   },
   "results": {
@@ -124,6 +124,54 @@
         "frac_median_above_thr_far1pct": 0.98,
         "frac_median_above_thr_far0.1pct": 0.9,
         "clip_level_top1_accuracy_vs_2000_cv_clips": 0.976,
+        "near_duplicate_pairs_threshold": 0.8,
+        "cv_cv_near_duplicate_pairs": [
+          {
+            "a_cid16": "27611abdbb1bedb6",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "7837e1cb853541c4",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.914
+          },
+          {
+            "a_cid16": "6696ad3e5ed62a89",
+            "a_group": "B_cv_other_speakers",
+            "b_cid16": "e0b29d869c8ae17a",
+            "b_group": "B_cv_other_speakers",
+            "centroid_cos": 0.907
+          },
+          {
+            "a_cid16": "48c59b79d2c6eb2e",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "a551182b23d52029",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.901
+          }
+        ],
+        "tt_tt_near_duplicate_pairs": [
+          {
+            "a_cid16": "27611abdbb1bedb6",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "7837e1cb853541c4",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.909
+          },
+          {
+            "a_cid16": "48c59b79d2c6eb2e",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "a551182b23d52029",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.897
+          }
+        ],
+        "low_cohesion_speakers_cv_heldout": [
+          {
+            "cid16": "179f002dbbaee593",
+            "within_cv_heldout_median_cos": 0.394754022359848,
+            "within_tt_median_cos": 0.3638765513896942,
+            "true_rank": 1
+          }
+        ],
         "weakest_speakers": [
           {
             "cid16": "a551182b23d52029",
@@ -230,6 +278,77 @@
         "frac_median_above_thr_far1pct": 0.86,
         "frac_median_above_thr_far0.1pct": 0.52,
         "clip_level_top1_accuracy_vs_2000_cv_clips": 0.877,
+        "near_duplicate_pairs_threshold": 0.8,
+        "cv_cv_near_duplicate_pairs": [
+          {
+            "a_cid16": "27611abdbb1bedb6",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "7837e1cb853541c4",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.855
+          },
+          {
+            "a_cid16": "48c59b79d2c6eb2e",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "a551182b23d52029",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.839
+          }
+        ],
+        "tt_tt_near_duplicate_pairs": [
+          {
+            "a_cid16": "48c59b79d2c6eb2e",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "a551182b23d52029",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.879
+          },
+          {
+            "a_cid16": "27611abdbb1bedb6",
+            "a_group": "B_cv_heldout",
+            "b_cid16": "7837e1cb853541c4",
+            "b_group": "B_cv_heldout",
+            "centroid_cos": 0.878
+          }
+        ],
+        "low_cohesion_speakers_cv_heldout": [
+          {
+            "cid16": "cb0f7f0efd912b14",
+            "within_cv_heldout_median_cos": 0.2080967277288437,
+            "within_tt_median_cos": 0.3285512328147888,
+            "true_rank": 2
+          },
+          {
+            "cid16": "9938e11df8dcb1d6",
+            "within_cv_heldout_median_cos": 0.1596187949180603,
+            "within_tt_median_cos": 0.4329034090042114,
+            "true_rank": 1
+          },
+          {
+            "cid16": "179f002dbbaee593",
+            "within_cv_heldout_median_cos": 0.20437422394752502,
+            "within_tt_median_cos": 0.13450567424297333,
+            "true_rank": 1
+          },
+          {
+            "cid16": "9c92f61278da224a",
+            "within_cv_heldout_median_cos": 0.25949275493621826,
+            "within_tt_median_cos": 0.4585278630256653,
+            "true_rank": 1
+          },
+          {
+            "cid16": "a80a5a5ea6551d02",
+            "within_cv_heldout_median_cos": 0.2426157146692276,
+            "within_tt_median_cos": 0.198616161942482,
+            "true_rank": 1
+          },
+          {
+            "cid16": "95c9008d09e84695",
+            "within_cv_heldout_median_cos": 0.20028814673423767,
+            "within_tt_median_cos": 0.3043125867843628,
+            "true_rank": 1
+          }
+        ],
         "weakest_speakers": [
           {
             "cid16": "cb0f7f0efd912b14",
@@ -290,17 +409,19 @@
     }
   },
   "runtime_seconds": {
-    "decode": 1.9377620220184326,
+    "decode": 1.86411714553833,
     "per_model": {
-      "redimnet2": 79.79841995239258,
-      "ecapa": 32.25684356689453
+      "redimnet2": 67.25041913986206,
+      "ecapa": 28.40594172477722
     },
-    "total": 114.5726375579834
+    "total": 98.05505609512329
   },
   "interpretation": [
     "redimnet2: 100/100 TT speakers are nearest (centroid cosine) to the CV speaker with the same client_id among 200 candidates (shuffled labels: 0.47 %); 98/100 have a median TT->own-CV-heldout clip cosine above the CV-only EER threshold (0.434, EER 3.62 %). TT->CV same-client_id scores (mean 0.712) sit where CV->CV same-speaker scores do (mean 0.716), i.e. TT voices behave like additional recordings of the CV speakers.",
     "ecapa: 99/100 TT speakers are nearest (centroid cosine) to the CV speaker with the same client_id among 200 candidates (shuffled labels: 0.48 %); 95/100 have a median TT->own-CV-heldout clip cosine above the CV-only EER threshold (0.267, EER 9.11 %). TT->CV same-client_id scores (mean 0.475) sit where CV->CV same-speaker scores do (mean 0.479), i.e. TT voices behave like additional recordings of the CV speakers.",
     "Both systems agree: the TT speakers ARE the CV speakers they are labelled with, measured on CV audio that is not in TT. This is incompatible with TT being an independent recording effort and corroborates Tiers 0-2 (file-level identity).",
+    "redimnet2: 2 near-duplicate client_id pair(s) seen in CV-only audio recur as the same pairs in TT-only audio (27611abd/7837e1cb, 48c59b79/a551182b): CV's own speaker-label noise is reproduced in TT, which is expected for a copy and not for an independent collection.",
+    "ecapa: 2 near-duplicate client_id pair(s) seen in CV-only audio recur as the same pairs in TT-only audio (27611abd/7837e1cb, 48c59b79/a551182b): CV's own speaker-label noise is reproduced in TT, which is expected for a copy and not for an independent collection.",
     "TT speakers whose voice does NOT best match their CV client_id (possible CV client_id noise, shared device/account, or very short clips): ecapa:cb0f7f0e (rank 2)."
   ]
 }
