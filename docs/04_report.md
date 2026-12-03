@@ -121,6 +121,8 @@ Taiwan-Tongues 資料集資料卡宣稱資料集是「Taiwan-Tongues-ASR-CE 專�
 
 Taiwan-Tongues 片段對 Common Voice 保留錄音的同人分數，與 Common Voice 自己的同人分數分布完全重疊（見下圖）。也就是說，Taiwan-Tongues 資料集的聲音就是 Common Voice 那些志工的聲音，而不是另一批人。唯一例外是 ECAPA 下一位說話人排第 2，ReDimNet2 下仍排第 1，屬於短片段造成的正常誤差。
 
+另一個佐證：Common Voice 自身的說話人標籤雜訊也原封不動出現在 Taiwan-Tongues 資料集裡。兩組 Common Voice `client_id`（`27611abd`／`7837e1cb`、`48c59b79`／`a551182b`）在 Common Voice 音訊中是同一個人（質心 cosine 0.90–0.91）；只用 Taiwan-Tongues 的音訊計算，同樣這兩組也是同一個人。獨立錄製不會複製出對方的標籤錯誤。
+
 ![說話人相似度分布（ReDimNet2-B6）](hist_redimnet2.png)
 
 ![每位 Taiwan-Tongues 說話人：對自己的 Common Voice 保留錄音 vs 對最像的其他人](speaker_scatter_redimnet2.png)
