@@ -1,6 +1,6 @@
 # Taiwan-Tongues 與 Common Voice 來源查核
 
-這個 repo 檢驗一件事：Hugging Face 資料集 [`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`](https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw) 是不是 Mozilla Common Voice 的重新上傳。每一個步驟都有腳本。任何人都可以重跑。
+這個 repo 檢驗一件事：Hugging Face 資料集 [`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`](https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw)（下稱 Taiwan-Tongues 資料集）是不是 Mozilla Common Voice 的重新上傳。每一個步驟都有腳本。任何人都可以重跑。
 
 **報告網站：** <https://taiwan-tongues-cv-audit.pages.dev>
 
@@ -9,11 +9,11 @@
 | 檢驗 | 結果 |
 |---|---|
 | 檔名、說話人 ID、句子 ID | 與 Common Voice 相同 |
-| 音檔位元組（MD5 + SHA-256） | 有對照的 112,801 個 MP3，100% 相同 |
+| 音檔位元組（MD5 與 SHA-256） | 有對照檔的 112,801 個 MP3，100% 相同 |
 | zh-TW 片段 | 84,515 / 84,515 來自 Common Voice zh-TW |
-| zh-CN 片段 | 28,286 / 35,497 有對照，100% 相同。其餘 7,211 個鏡像缺檔 |
+| zh-CN 片段 | 28,286 / 35,497 有對照檔，100% 相同。其餘 7,211 個鏡像缺檔，無法比對 |
 | zh-CN 文字 | Common Voice 的簡體句子，經 OpenCC 轉成繁體 |
-| 聲學指紋（audfprint，抽樣 3,787 個） | 有對照的 3,366 個全部命中。重新編碼、裁切、改音量後仍 100% 命中 |
+| 聲學指紋（audfprint，抽樣 3,787 個） | 有對照檔的 3,366 個全部命中。重新編碼、裁切、改音量後仍 100% 命中 |
 | 說話人 embedding（ReDimNet2-B6，抽樣 100 位） | 100 / 100 與 Common Voice 同一 `client_id` 的未收錄錄音相符 |
 
 這個資料集沒有重新錄製，也沒有重新編碼。資料卡沒有提到 Common Voice。授權從 CC0 改成 TRAIL。
@@ -27,15 +27,15 @@
 | `docs/02_method_research.md` | 指紋與說話人模型的方法調查 |
 | `docs/03_reproduce.md` | 重現步驟 |
 | `docs/04_report.md` | 完整報告 |
-| `scripts/` | 六個分析腳本、網站產生器、部署腳本 |
+| `scripts/` | 七個分析腳本、網站產生器、部署腳本 |
 | `results/` | 每一層的 `summary.json`、`report.md` 與明細表 |
 
 ## 方法
 
 1. **Tier 0**：比對 TSV 與 tar 內 JSON 的每一個欄位。
-2. **Tier 1**：計算全部 120,012 個 MP3 的 MD5 與 SHA-256。對照 Common Voice 鏡像中的 MP3。
+2. **Tier 1**：計算全部 120,012 個 MP3 的 MD5 與 SHA-256。對照 Common Voice 鏡像中的同名 MP3。
 3. **Tier 2**：用 audfprint 做聲學指紋。再測試重新編碼、重取樣、裁切、改音量後是否仍可辨認。
-4. **Tier 3**：用 ReDimNet2-B6 與 ECAPA-TDNN 比對說話人。對照組是 Taiwan-Tongues 資料集沒有收錄的 Common Voice 錄音。
+4. **Tier 3**：用 ReDimNet2-B6 與 ECAPA-TDNN 比對說話人聲紋。對照組是 Taiwan-Tongues 資料集沒有收錄的 Common Voice 錄音。
 
 ## 快速重現
 
@@ -48,6 +48,7 @@ python scripts/00_make_samples.py
 python scripts/03_fingerprint_audfprint.py
 python scripts/04_speaker_embedding.py
 python scripts/05_listening_examples.py   # 試聽範例與頻譜圖
+python scripts/06_mp3_tag_survey.py       # MP3 標籤統計
 python scripts/build_site.py
 ```
 

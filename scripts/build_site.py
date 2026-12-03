@@ -62,8 +62,8 @@ def listen_html(root: str) -> str:
         return ""
     items = json.load(open(p, encoding="utf-8"))
     e = html.escape
-    out = ['<section class="listen"><p class="meta">每一組左右兩個播放器分別來自 Taiwan-Tongues 的 tar 與 Common Voice 鏡像的 parquet，'
-           '檔案未經任何轉換。下方三張圖：兩邊各自的頻譜圖，以及兩者相減的差異圖（白色＝0 dB 差異）。</p>']
+    out = ['<section class="listen"><p class="meta">每一組有兩個播放器。左邊的檔案直接取自 Taiwan-Tongues 資料集的 tar，右邊取自 Common Voice 鏡像的 parquet，'
+           '兩者都未經任何轉換。每個播放器下方是該檔的頻譜圖；最下方的差異圖是兩張頻譜圖相減的結果，全白代表兩者完全相同（相差 0 dB）。</p>']
     for it in items:
         tt, cv = it["tt"], it["cv"]
         same = "位元組完全相同" if it["identical_bytes"] else "位元組不同"
@@ -75,15 +75,15 @@ def listen_html(root: str) -> str:
             '<div class="cols">'
             f'<div><div class="lbl">Taiwan-Tongues <code>{e(it["tt_key"])}.mp3</code></div>'
             f'<audio controls preload="none" src="{tt["file"]}"></audio>'
-            f'<div class="hash">SHA-256 {tt["sha256"][:16]}…{tt["sha256"][-8:]} · {tt["bytes"]} bytes</div>'
+            f'<div class="hash">SHA-256 {tt["sha256"][:16]}…{tt["sha256"][-8:]} · {tt["bytes"]} 位元組</div>'
             f'<img src="audio/{it["id"]}_tt.png" alt="Taiwan-Tongues 頻譜圖" loading="lazy"></div>'
             f'<div><div class="lbl">Common Voice <code>{e(it["cv_filename"])}</code></div>'
             f'<audio controls preload="none" src="{cv["file"]}"></audio>'
-            f'<div class="hash">SHA-256 {cv["sha256"][:16]}…{cv["sha256"][-8:]} · {cv["bytes"]} bytes</div>'
+            f'<div class="hash">SHA-256 {cv["sha256"][:16]}…{cv["sha256"][-8:]} · {cv["bytes"]} 位元組</div>'
             f'<img src="audio/{it["id"]}_cv.png" alt="Common Voice 頻譜圖" loading="lazy"></div>'
             '</div>'
-            f'<div class="diff"><div class="lbl">|Taiwan-Tongues − Common Voice| 差異頻譜（最大 {it["spectrogram_max_abs_diff_db"]:.2f} dB；'
-            f'PCM 逐樣本相同：{pcm}）</div><img src="audio/{it["id"]}_diff.png" alt="difference spectrogram" loading="lazy"></div>'
+            f'<div class="diff"><div class="lbl">差異頻譜：Taiwan-Tongues 減 Common Voice 的絕對值（最大相差 {it["spectrogram_max_abs_diff_db"]:.2f} dB；'
+            f'解碼後逐個樣本相同：{pcm}）</div><img src="audio/{it["id"]}_diff.png" alt="difference spectrogram" loading="lazy"></div>'
             '</div>')
     out.append("</section>")
     return "\n".join(out)
@@ -117,7 +117,7 @@ def main():
         text = re.sub(r"\]\((results/[^)]+)\)", r"](https://github.com/MIBlue119/taiwan-tongues-cv-audit/blob/main/\1)", text)
         text = text.replace("<!-- LISTEN -->", listen_html(ROOT))
         if src.startswith("results/"):
-            text = re.sub(r"^(#\s+.+)$", r"\1\n\n> 本頁為腳本自動產生的英文技術明細。名詞說明：**TT** = Taiwan-Tongues 資料集（`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`）；**CV** = Mozilla Common Voice。中文總結請見[研究報告](index.html)。",
+            text = re.sub(r"^(#\s+.+)$", r"\1\n\n> 本頁是腳本自動產生的英文技術明細，未經人工改寫。明細中的縮寫 TT 指 Taiwan-Tongues 資料集（`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`），CV 指 Mozilla Common Voice。中文總結請見[研究報告](index.html)。",
                           text, count=1, flags=re.M)
         m = re.search(r"^#\s+(.+)$", text, re.M)
         title = (m.group(1).strip() if m else label)

@@ -20,12 +20,18 @@ python -c "from huggingface_hub import snapshot_download as s; s('adi-gov-tw/Tai
 # 對照：Common Voice 25 zh-TW 鏡像，含 Mozilla 原始 TSV 與 MP3 位元組（約 3.7 GB）
 python -c "from huggingface_hub import snapshot_download as s; s('OpenFormosa/common_voice_25_zh-TW', repo_type='dataset', local_dir='data/cv25_zhtw')"
 
-# 對照：Common Voice zh-CN 部分鏡像（約 2.0 GB + 3.9 GB）
+# 對照：Common Voice zh-CN 部分鏡像（約 2.0 GB 與 3.9 GB）
 python -c "from huggingface_hub import snapshot_download as s; s('keeve101/common-voice-21.0-2025-03-14-zh-CN-split', repo_type='dataset', local_dir='data/cv21_zhcn_keeve101')"
 python -c "from huggingface_hub import snapshot_download as s; s('masuidrive/cv-corpus-17.0-zh-CN-client_id-grouped', repo_type='dataset', local_dir='data/cv17_zhcn_masuidrive')"
 ```
 
-若你有 Mozilla Data Collective 帳號，可改用官方 `cv-corpus-*-zh-TW.tar.gz`：解壓後把 `zh-TW/*.tsv` 放到 `data/cv_official/source/`，把 `clips/` 內的 MP3 轉成一個 parquet（欄位 `audio{bytes,path}`），再以 `--cv data/cv_official:zh-TW:official` 傳給 `02_audio_hash_check.py`。官方檔案與鏡像的雜湊若一致，即可排除鏡像被改動的疑慮。
+若你有 Mozilla Data Collective 帳號，可改用官方 `cv-corpus-*-zh-TW.tar.gz` 當對照：
+
+1. 解壓後把 `zh-TW/*.tsv` 放到 `data/cv_official/source/`。
+2. 把 `clips/` 內的 MP3 轉成一個 parquet（欄位 `audio{bytes,path}`）。
+3. 執行 `02_audio_hash_check.py` 時加上 `--cv data/cv_official:zh-TW:official`。
+
+官方檔案與鏡像的雜湊若一致，即可排除「鏡像被改動」的疑慮。
 
 ## 3. 執行
 
@@ -45,8 +51,11 @@ python scripts/03_fingerprint_audfprint.py
 # Tier 3：說話人 embedding（約 10 分鐘，GPU）
 python scripts/04_speaker_embedding.py
 
-# 試聽範例（10 組 Taiwan-Tongues／Common Voice 同名片段、頻譜圖與差異圖）→ site/audio/, site/listen.json
+# 試聽範例（10 組 Taiwan-Tongues 資料集與 Common Voice 的同名片段、頻譜圖與差異圖）→ site/audio/, site/listen.json
 python scripts/05_listening_examples.py
+
+# MP3 標籤與取樣率統計（ffprobe）→ results/06_mp3_tags/
+python scripts/06_mp3_tag_survey.py
 
 # 產生靜態報告網站
 python scripts/build_site.py
@@ -54,10 +63,10 @@ python scripts/build_site.py
 bash scripts/deploy_cloudflare.sh
 ```
 
-每個腳本都在 `results/<tier>/` 寫出 `summary.json`、`report.md` 與明細 CSV。`results/` 中的數字即為報告引用的數字。
+每個腳本都在 `results/<tier>/` 寫出 `summary.json`、`report.md` 與明細 CSV。報告引用的每一個數字都來自 `results/`。
 
 ## 4. 已知限制
 
-- zh-CN 只有部分對照（28,286 / 35,497）。要補齊需官方 zh-CN 語料。
-- Hugging Face 鏡像不是 Mozilla 官方發布管道。本研究以「Taiwan-Tongues 資料集檔案與鏡像檔案位元組相同」為事實陳述；鏡像是否忠於官方檔案，可由任何持有官方檔案的人重跑 Tier 1 確認。
-- 隨機抽樣固定種子 20251203；改變種子會改變 Tier 2 / Tier 3 的樣本，但不應改變結論。
+- zh-CN 只有部分對照檔（28,286 / 35,497）。要補齊需要官方 zh-CN 語料。
+- Hugging Face 鏡像不是 Mozilla 官方發布管道。本研究的事實陳述是「Taiwan-Tongues 資料集的檔案與鏡像檔案位元組相同」；鏡像是否忠於官方檔案，可由任何持有官方檔案的人重跑 Tier 1 確認。
+- 隨機抽樣固定種子 20251203。改變種子會改變 Tier 2 與 Tier 3 的樣本，但不應改變結論。
