@@ -14,8 +14,8 @@ pip install -r requirements.txt
 ## 2. 下載資料
 
 ```bash
-# 受檢資料集（約 3.8 GB）
-python -c "from huggingface_hub import snapshot_download as s; s('adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw', repo_type='dataset', local_dir='data/tt')"
+# 受檢資料集（約 3.8 GB）。原始 repo 已於 2026-12-03 下架，改用未修改的公開快照（檔案雜湊見 results/00_snapshot_manifest.json）
+python -c "from huggingface_hub import snapshot_download as s; s('weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203', repo_type='dataset', local_dir='data/tt')"
 
 # 對照：Common Voice 25 zh-TW 鏡像，含 Mozilla 原始 TSV 與 MP3 位元組（約 3.7 GB）
 python -c "from huggingface_hub import snapshot_download as s; s('OpenFormosa/common_voice_25_zh-TW', repo_type='dataset', local_dir='data/cv25_zhtw')"
