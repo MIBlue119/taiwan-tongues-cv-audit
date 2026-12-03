@@ -128,6 +128,9 @@ def main():
     for png in glob.glob(os.path.join(ROOT, "results", "*", "*.png")):
         shutil.copy(png, os.path.join(a.out, os.path.basename(png)))
     open(os.path.join(a.out, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n")
+    # explicit 404 page so Cloudflare Pages does not fall back to index.html for unknown paths
+    with open(os.path.join(a.out, "404.html"), "w", encoding="utf-8") as fh:
+        fh.write(render("# 404 找不到頁面\n\n這個網址不存在。回到[研究報告](index.html)。", "404", nav, built))
 
 
 if __name__ == "__main__":
