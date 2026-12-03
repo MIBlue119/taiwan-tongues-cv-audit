@@ -208,6 +208,12 @@ CC0 在法律上允許任何人重新發布與再授權，所以「複製 CC0 �
 
 同組織的另外三個語料集呈現相同模式：`-dataset-en` 的檔名為 `common_voice_en_*.mp3`；`-dataset-hokkien` 的檔名為 `common_voice_nan-tw_*.mp3`；`-dataset-hakka` 則是 `tts/tts_*.wav`，檔名顯示為 TTS 合成語音。本研究沒有對這三者做雜湊比對。
 
+## 7a. 後記：原始資料集已於查核當天下架
+
+本研究於 2026-12-03 13:11 至 13:15 UTC 從 Hugging Face 下載受檢資料集（repo commit `ff0e8047bdce71c881c6d26eec7b2bbab6381ac1`）。同日 15:22 UTC 再次查詢時，`adi-gov-tw` 組織的四個語料集 repo（zhtw、en、hokkien、hakka）都已無法公開存取：API 回應 401，網頁顯示「404 / Disabled」；兩個模型 repo 仍可存取。原始 HTTP 回應存於 `results/00_takedown_evidence/`。Internet Archive 在下架前（2026-12-03 09:45 UTC）留有資料集頁面的存檔：<http://web.archive.org/web/20261203094542/https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw>。
+
+為了讓本報告的數字可以被重新驗證，下載到的完整副本（29 個檔案，未做任何修改）連同每個檔案的 SHA-256 與 Hugging Face 當時回傳的 etag（`results/00_snapshot_manifest.json`）已另存為快照：`weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`（Hugging Face，目前為私人倉庫，可依研究需求申請存取）。26 個 LFS 檔案的 SHA-256 與 Hugging Face 的 LFS etag 完全一致。
+
 ## 8. 限制
 
 - zh-CN 只有 79.7%（28,286 / 35,497）有對照檔，因為沒有完整的 Common Voice zh-CN 鏡像。其餘 7,211 個片段無法比對；補齊需要 Mozilla 官方檔案。

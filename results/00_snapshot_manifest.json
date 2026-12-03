@@ -1,0 +1,212 @@
+{
+ "source_repo": "adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw",
+ "source_commit": [
+  "ff0e8047bdce71c881c6d26eec7b2bbab6381ac1"
+ ],
+ "snapshot_downloaded_utc": "2026-12-03T13:13Z (approx; see download_tt.log mtime)",
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 8579,
+   "sha256": "172187370351274e50051d8a8f21004ea8240750bbbf7381cdcc30ac9e51072e",
+   "hf_etag": "829f962e853519ac4fa0b57bf95383bd62979006",
+   "etag_is_sha256": false
+  },
+  {
+   "path": "README.md",
+   "bytes": 3293,
+   "sha256": "a71a80102584ed85ede48ce657663c8eaee12550a96cd6ec91a13e1c7a4774e1",
+   "hf_etag": "9fba3b57d3205176857bca6b0dd2cc781fc932cc",
+   "etag_is_sha256": false
+  },
+  {
+   "path": "test.tsv",
+   "bytes": 373201,
+   "sha256": "96d64fe80b3854823faeed78f663710802ef5cdb586a93184684187264c68cbe",
+   "hf_etag": "af13522919b83c601a1fbdd6620b665fa86ce7fe",
+   "etag_is_sha256": false
+  },
+  {
+   "path": "test/test-000000.tar",
+   "bytes": 40509440,
+   "sha256": "4698b29150b9fe5b29325ad09492fd617fa111ff50b371526738db2506ad0398",
+   "hf_etag": "4698b29150b9fe5b29325ad09492fd617fa111ff50b371526738db2506ad0398",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train.tsv",
+   "bytes": 33635459,
+   "sha256": "d896ef1cac789eb1db04c8963ed853eb68836c0bb10ba2e7eb6f2da16125ce3d",
+   "hf_etag": "d896ef1cac789eb1db04c8963ed853eb68836c0bb10ba2e7eb6f2da16125ce3d",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000000.tar",
+   "bytes": 157777920,
+   "sha256": "581a1e126603ba7d66003b9c658dcce4f75eb6922b16a7792788547c9c94c22d",
+   "hf_etag": "581a1e126603ba7d66003b9c658dcce4f75eb6922b16a7792788547c9c94c22d",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000001.tar",
+   "bytes": 159119360,
+   "sha256": "bd73c253bc7ff3941e25d71260cbf2282214066158ffda7658436c61ca7ddc2e",
+   "hf_etag": "bd73c253bc7ff3941e25d71260cbf2282214066158ffda7658436c61ca7ddc2e",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000002.tar",
+   "bytes": 158238720,
+   "sha256": "d6aca207ecb12046a4b454c515440562c6bcdfa5fe763b2d61a59716120962f2",
+   "hf_etag": "d6aca207ecb12046a4b454c515440562c6bcdfa5fe763b2d61a59716120962f2",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000003.tar",
+   "bytes": 158423040,
+   "sha256": "751013a5278cea603f71b541e66bed3c2acc584a603c0c108b3cf7ea054980c5",
+   "hf_etag": "751013a5278cea603f71b541e66bed3c2acc584a603c0c108b3cf7ea054980c5",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000004.tar",
+   "bytes": 157542400,
+   "sha256": "7a423205c03246633bb99e25c6b1fcdb8c6274b371f58233287116ae4dcfe9e4",
+   "hf_etag": "7a423205c03246633bb99e25c6b1fcdb8c6274b371f58233287116ae4dcfe9e4",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000005.tar",
+   "bytes": 158269440,
+   "sha256": "94cd8ee19fc5244cebff58b504f481fb7172eebcf4c8d707e8c588b8b56f6ea7",
+   "hf_etag": "94cd8ee19fc5244cebff58b504f481fb7172eebcf4c8d707e8c588b8b56f6ea7",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000006.tar",
+   "bytes": 159764480,
+   "sha256": "fc7a9847a4339338f5f69b70acbdb906e20f8ce5d479e882be38f356fe79666a",
+   "hf_etag": "fc7a9847a4339338f5f69b70acbdb906e20f8ce5d479e882be38f356fe79666a",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000007.tar",
+   "bytes": 158904320,
+   "sha256": "33838febc9e6c94c5c49cf4351e36f14521e4317fa65e7c7043e84aeae4625ca",
+   "hf_etag": "33838febc9e6c94c5c49cf4351e36f14521e4317fa65e7c7043e84aeae4625ca",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000008.tar",
+   "bytes": 158433280,
+   "sha256": "96446e1584655dd3258f59d61374066819aeaabf744e3f2809acf3fc50c26339",
+   "hf_etag": "96446e1584655dd3258f59d61374066819aeaabf744e3f2809acf3fc50c26339",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000009.tar",
+   "bytes": 157890560,
+   "sha256": "a5e60f7c91944f8b7a802c40e1a516009e5bbed21996f15b10f79f4fa557cd7b",
+   "hf_etag": "a5e60f7c91944f8b7a802c40e1a516009e5bbed21996f15b10f79f4fa557cd7b",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000010.tar",
+   "bytes": 158197760,
+   "sha256": "6180fbb8ecfe9eec498216a24ff730f10554670aeafc45f1074c5957935d48a6",
+   "hf_etag": "6180fbb8ecfe9eec498216a24ff730f10554670aeafc45f1074c5957935d48a6",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000011.tar",
+   "bytes": 158781440,
+   "sha256": "7a8ba24aaa87d803c8adde9309c6160541d390e64b9d2e00e84bd44568ea583f",
+   "hf_etag": "7a8ba24aaa87d803c8adde9309c6160541d390e64b9d2e00e84bd44568ea583f",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000012.tar",
+   "bytes": 157624320,
+   "sha256": "a4e6cdb89cd189e06d37008054955d67cc1b9eb8f5bf4271a0c1741529bb3c5d",
+   "hf_etag": "a4e6cdb89cd189e06d37008054955d67cc1b9eb8f5bf4271a0c1741529bb3c5d",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000013.tar",
+   "bytes": 157788160,
+   "sha256": "8f8e5a2d3ef552fea149a67b37a57c4728381a1771f6d6317da7b3622ee9d99a",
+   "hf_etag": "8f8e5a2d3ef552fea149a67b37a57c4728381a1771f6d6317da7b3622ee9d99a",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000014.tar",
+   "bytes": 158576640,
+   "sha256": "e8095d6171ddb5fd6cc7031b2ebfaf2452e429255075e205a80d9d0b519886ac",
+   "hf_etag": "e8095d6171ddb5fd6cc7031b2ebfaf2452e429255075e205a80d9d0b519886ac",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000015.tar",
+   "bytes": 158597120,
+   "sha256": "5d6005ba25afee70b1cf40df3e2a0d9906451c00390c2c97c51100d626fc4dcc",
+   "hf_etag": "5d6005ba25afee70b1cf40df3e2a0d9906451c00390c2c97c51100d626fc4dcc",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000016.tar",
+   "bytes": 158740480,
+   "sha256": "00bca8d642b01640abc3bf06dd36d1d499c802d1137a8275a4841f0c9654d4ec",
+   "hf_etag": "00bca8d642b01640abc3bf06dd36d1d499c802d1137a8275a4841f0c9654d4ec",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000017.tar",
+   "bytes": 159191040,
+   "sha256": "0fa2d0dfd3b74d8697cbba1d76979f6966101c63b865de17ac74cb81a2e6beb6",
+   "hf_etag": "0fa2d0dfd3b74d8697cbba1d76979f6966101c63b865de17ac74cb81a2e6beb6",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000018.tar",
+   "bytes": 158924800,
+   "sha256": "de731df2ffc662dc014141376377ef24d7ad8a19578b3aad8782d99a2bab0822",
+   "hf_etag": "de731df2ffc662dc014141376377ef24d7ad8a19578b3aad8782d99a2bab0822",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000019.tar",
+   "bytes": 158044160,
+   "sha256": "cf99cf9bdce66db871d4496701f3a2517b40aee8b1e347474d29de11dfaca287",
+   "hf_etag": "cf99cf9bdce66db871d4496701f3a2517b40aee8b1e347474d29de11dfaca287",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000020.tar",
+   "bytes": 158658560,
+   "sha256": "15a20b1a34dbc1c065e4e7fa4fcf296376a9a2fb29c04ff961885fe5e5b8ef61",
+   "hf_etag": "15a20b1a34dbc1c065e4e7fa4fcf296376a9a2fb29c04ff961885fe5e5b8ef61",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000021.tar",
+   "bytes": 158085120,
+   "sha256": "f739a8edbbcaa573357b6db3340f2ab8b8a7288c4abc26d1b66a72e37f51f9dc",
+   "hf_etag": "f739a8edbbcaa573357b6db3340f2ab8b8a7288c4abc26d1b66a72e37f51f9dc",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000022.tar",
+   "bytes": 158300160,
+   "sha256": "9ff17602182490cac3f752ef3e2552cb57efe0eec7626ae9646c611f01c7b48e",
+   "hf_etag": "9ff17602182490cac3f752ef3e2552cb57efe0eec7626ae9646c611f01c7b48e",
+   "etag_is_sha256": true
+  },
+  {
+   "path": "train/train-000023.tar",
+   "bytes": 116920320,
+   "sha256": "e5150eb7d46f90581615be6fe4e0ae97191dc6e03a65e76ef8607feda78e6c53",
+   "hf_etag": "e5150eb7d46f90581615be6fe4e0ae97191dc6e03a65e76ef8607feda78e6c53",
+   "etag_is_sha256": true
+  }
+ ]
+}

@@ -7,6 +7,7 @@
 | Hugging Face 位址 | <https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw> |
 | 發布組織 | `adi-gov-tw`（GitHub 組織名稱：數位發展部數位產業署，Administration for Digital Industries, moda） |
 | 建立時間 / 最後更新 | 2025-10-01 / 2025-12-22（Hugging Face API） |
+| 目前狀態 | 2026-12-03 15:22 UTC 起無法公開存取（API 401、網頁 Disabled）。下載時 commit 為 `ff0e8047`；完整快照存於 Hugging Face `weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`（私人） |
 | 授權 | `license: other`；LICENSE 檔為 **TRAIL v0.1（TWM Responsible AI License，2025-09-30）** |
 | 格式 | WebDataset tar（`train/train-000000..000023.tar`、`test/test-000000.tar`）加上 `train.tsv`、`test.tsv` |
 | 規模 | 30 個檔案，約 3.8 GB；train 118,695 筆、test 1,317 筆，合計 120,012 筆 |
