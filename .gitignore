@@ -16,3 +16,4 @@ results/**/*.csv
 !results/01_metadata/*.csv
 results/**/*.csv.gz
 !results/02_audio_hash/*.csv.gz
+site/

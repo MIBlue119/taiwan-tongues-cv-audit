@@ -44,6 +44,6 @@ GitHub 專案說明中的「台灣大哥大」並未出現在決標公告的得�
 Common Voice 的 MP3 由 Mozilla 後端用 ffmpeg 轉檔而成，有下列穩定特徵：
 
 - 檔名 `common_voice_<locale>_<clip_id>.mp3`，`clip_id` 為全球遞增整數。
-- 48 kHz、單聲道、64 kbps MP3，開頭為 ID3v2.4 標頭。
-- ID3 標籤含 `major_brand=M4A`、`compatible_brands=M4A mp42isom`、`encoder=Lavf56.40.101`（瀏覽器錄音上傳的 M4A 經舊版 ffmpeg 轉檔的殘留）。
+- 單聲道 MP3，2020 年前的片段為 48 kHz / 64 kbps，之後為 32 kHz / 48 kbps；開頭為 ID3v2.4 標頭。
+- ID3 標籤含舊版 ffmpeg 的 `encoder=Lavf56.40.101` 或 `Lavf57.56.101`；部分檔案殘留瀏覽器上傳容器的 `major_brand=M4A`、`iso5` 或 `mp42`（600 個抽樣片段中 154 個）。
 - 中繼資料 TSV 欄位：`client_id`（128 字元十六進位雜湊）、`path`、`sentence_id`（64 字元十六進位雜湊）、`sentence`、`age`、`gender`、`locale` 等。

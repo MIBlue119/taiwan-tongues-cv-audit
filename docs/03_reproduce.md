@@ -45,8 +45,13 @@ python scripts/03_fingerprint_audfprint.py
 # Tier 3：說話人 embedding（約 10 分鐘，GPU）
 python scripts/04_speaker_embedding.py
 
+# 試聽範例（6 組 TT/CV 同名片段、頻譜圖與差異圖）→ site/audio/, site/listen.json
+python scripts/05_listening_examples.py
+
 # 產生靜態報告網站
 python scripts/build_site.py
+# 部署到 Cloudflare Pages（需先 wrangler login）
+bash scripts/deploy_cloudflare.sh
 ```
 
 每個腳本都在 `results/<tier>/` 寫出 `summary.json`、`report.md` 與明細 CSV。`results/` 中的數字即為報告引用的數字。

@@ -33,7 +33,11 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
 code{background:var(--code);padding:1px 4px;border-radius:3px}pre code{background:none;padding:0}
 blockquote{border-left:3px solid var(--acc);margin:1em 0;padding:.2em 1em;color:var(--muted)}
 .verdict{border:2px solid var(--acc);border-radius:8px;padding:14px 18px;margin:1.2em 0;background:var(--code)}
-.meta{color:var(--muted);font-size:.9rem}img{max-width:100%}footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px}
+.meta{color:var(--muted);font-size:.9rem}
+.pair{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:16px 0}.pair h4{margin:.2em 0 .4em;font-size:1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.lbl{font-size:.9rem;font-weight:600;margin:.4em 0 .2em}.hash{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted);word-break:break-all}
+audio{width:100%;margin:4px 0}.pair img{display:block;width:100%;border-radius:4px}img{max-width:100%}footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px}
 nav.toc{font-size:.9rem;background:var(--code);padding:10px 16px;border-radius:6px}nav.toc ul{margin:0;padding-left:1.2em}
 """
 
@@ -50,8 +54,43 @@ PAGES = [  # (source, output, nav label)
 ]
 
 
+def listen_html(root: str) -> str:
+    """Render site/listen.json (made by 05_listening_examples.py) as side-by-side players + spectrograms."""
+    import json
+    p = os.path.join(root, "site", "listen.json")
+    if not os.path.exists(p):
+        return ""
+    items = json.load(open(p, encoding="utf-8"))
+    e = html.escape
+    out = ['<section class="listen"><p class="meta">每一組左右兩個播放器分別來自 Taiwan-Tongues 的 tar 與 Common Voice 鏡像的 parquet，'
+           '檔案未經任何轉換。下方三張圖：兩邊各自的頻譜圖，以及兩者相減的差異圖（白色＝0 dB 差異）。</p>']
+    for it in items:
+        tt, cv = it["tt"], it["cv"]
+        same = "位元組完全相同" if it["identical_bytes"] else "位元組不同"
+        pcm = "是" if it["identical_pcm"] else "否"
+        out.append(
+            f'<div class="pair"><h4>{e(it["id"])} · {e(it["label"])} · <code>{e(it["cv_filename"])}</code></h4>'
+            f'<p>句子：{e(it["sentence"])}　<span class="meta">client_id {e(it["client_id"][:12])}… · '
+            f'{tt["sample_rate"] // 1000} kHz · {tt["duration"]} s · {same}</span></p>'
+            '<div class="cols">'
+            f'<div><div class="lbl">Taiwan-Tongues <code>{e(it["tt_key"])}.mp3</code></div>'
+            f'<audio controls preload="none" src="{tt["file"]}"></audio>'
+            f'<div class="hash">SHA-256 {tt["sha256"][:16]}…{tt["sha256"][-8:]} · {tt["bytes"]} bytes</div>'
+            f'<img src="audio/{it["id"]}_tt.png" alt="TT spectrogram" loading="lazy"></div>'
+            f'<div><div class="lbl">Common Voice <code>{e(it["cv_filename"])}</code></div>'
+            f'<audio controls preload="none" src="{cv["file"]}"></audio>'
+            f'<div class="hash">SHA-256 {cv["sha256"][:16]}…{cv["sha256"][-8:]} · {cv["bytes"]} bytes</div>'
+            f'<img src="audio/{it["id"]}_cv.png" alt="CV spectrogram" loading="lazy"></div>'
+            '</div>'
+            f'<div class="diff"><div class="lbl">|TT − CV| 差異頻譜（最大 {it["spectrogram_max_abs_diff_db"]:.2f} dB；'
+            f'PCM 逐樣本相同：{pcm}）</div><img src="audio/{it["id"]}_diff.png" alt="difference spectrogram" loading="lazy"></div>'
+            '</div>')
+    out.append("</section>")
+    return "\n".join(out)
+
+
 def render(md_text: str, title: str, nav: str, built: str) -> str:
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"])
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "md_in_html"])
     body = md.convert(md_text)
     return f"""<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{html.escape(title)}</title>
@@ -76,6 +115,7 @@ def main():
         text = open(p, encoding="utf-8").read()
         # make links to repo-relative result files point at GitHub
         text = re.sub(r"\]\((results/[^)]+)\)", r"](https://github.com/MIBlue119/taiwan-tongues-cv-audit/blob/main/\1)", text)
+        text = text.replace("<!-- LISTEN -->", listen_html(ROOT))
         m = re.search(r"^#\s+(.+)$", text, re.M)
         title = (m.group(1).strip() if m else label)
         with open(os.path.join(a.out, out), "w", encoding="utf-8") as fh:
