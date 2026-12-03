@@ -1,6 +1,7 @@
 # Taiwan-Tongues-ASR-CE-dataset-zhtw 是否為 Common Voice 的重新上傳？查核報告
 
 - 查核對象：<https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw>（下稱「Taiwan-Tongues 資料集」）
+- 備份快照（原始 repo 於 2026-12-03 下架後的未修改副本，供查看與驗證）：<https://huggingface.co/datasets/weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203>
 - 對照對象：Mozilla Common Voice zh-TW（Scripted Speech 25.0）與 zh-CN（17.0 與 21.0 的部分鏡像）
 - 報告日期：2026-12-03
 - 原始碼、腳本與全部數據表：<https://github.com/MIBlue119/taiwan-tongues-cv-audit>
