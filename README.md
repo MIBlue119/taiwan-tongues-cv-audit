@@ -1,6 +1,10 @@
 # Taiwan-Tongues 與 Common Voice 來源查核
 
-這個 repo 檢驗一件事：Hugging Face 資料集 [`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`](https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw)（下稱 Taiwan-Tongues 資料集）是不是 Mozilla Common Voice 的重新上傳。每一個步驟都有腳本。任何人都可以重跑。
+這個 repo 檢驗一件事：Hugging Face 資料集 [`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw`](https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw)（下稱 Taiwan-Tongues 資料集）是不是 Mozilla Common Voice 的重新上傳。這個資料集由數位發展部數位產業署釋出，屬於「114 年數位產業跨域軟體基盤系統建置案」的 Taiwan-Tongues-ASR-CE 專案。資料卡稱它是專案「收集與處理的語音語料」，沒有提到 Common Voice。
+
+檢驗用四層互相獨立的方法：中繼資料比對、全部 120,012 個 MP3 的位元組雜湊、聲學指紋、說話人聲紋。每一個步驟都有腳本與輸出。任何人都可以重跑。
+
+原始 repo 已於 2026-12-03 下架。未修改的備份快照：[`weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203`](https://huggingface.co/datasets/weiren119/Taiwan-Tongues-ASR-CE-dataset-zhtw-snapshot-20261203)。
 
 **報告網站：** <https://taiwan-tongues-cv-audit.pages.dev>
 
